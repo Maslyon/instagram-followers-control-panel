@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maslyon</title>
+<link rel="stylesheet" href="../lib/theme.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="mp-shell">
+  <header class="mp-head">
+    <span class="mp-dot" aria-hidden="true"></span>
+    <div class="mp-head-text">
+      <strong>Maslyon</strong>
+      <span data-i18n="subtitle">Instagram kontrol paneli</span>
+    </div>
+  </header>
+
+  <section class="mp-view" data-loaded hidden>
+    <div class="mp-account">
+      <span class="mp-account-name" data-account></span>
+      <span class="mp-account-date" data-lastscan></span>
+    </div>
+
+    <div class="mp-stats">
+      <div class="mp-stat" data-stat="followers">
+        <span class="mp-stat-val" data-value>0</span>
+        <span class="mp-stat-label" data-i18n="followers">Takipçi</span>
+      </div>
+      <div class="mp-stat" data-stat="following">
+        <span class="mp-stat-val" data-value>0</span>
+        <span class="mp-stat-label" data-i18n="following">Takip</span>
+      </div>
+      <div class="mp-stat" data-stat="mutual">
+        <span class="mp-stat-val" data-value>0</span>
+        <span class="mp-stat-label" data-i18n="mutual">Karşılıklı</span>
+      </div>
+      <div class="mp-stat mp-stat--alert" data-stat="nonfollowers">
+        <span class="mp-stat-val" data-value>0</span>
+        <span class="mp-stat-label" data-i18n="nonfollowers">Geri takip etmeyen</span>
+      </div>
+    </div>
+
+    <div class="mp-changes">
+      <span class="mp-changes-title" data-i18n="sinceLast">Son taramadan bu yana</span>
+      <div class="mp-changes-row">
+        <span class="mp-change mp-change--down">
+          <span class="mp-change-val" data-delta="lost">0</span>
+          <span class="mp-change-label" data-i18n="lost">takipten çıkan</span>
+        </span>
+        <span class="mp-change mp-change--up">
+          <span class="mp-change-val" data-delta="gained">0</span>
+          <span class="mp-change-label" data-i18n="gained">yeni takipçi</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mp-view mp-empty" data-empty hidden>
+    <span class="mp-empty-mark" aria-hidden="true"></span>
+    <p class="mp-empty-title" data-empty-title>Henüz kayıtlı tarama yok</p>
+    <p class="mp-empty-body" data-empty-body>Instagram'ı aç, paneli başlat ve ilk taramayı çalıştır. Sonuçlar burada özetlenir.</p>
+  </section>
+
+  <div class="mp-actions">
+    <p class="mp-hint" data-hint role="status" hidden></p>
+    <button type="button" class="mp-btn mp-btn--primary" data-action="open-panel" data-i18n="openPanel">Paneli aç</button>
+    <a class="mp-link" href="#" data-action="options" data-i18n="options">Ayarlar ve veriler</a>
+  </div>
+  <div data-credit></div>
+</div>
+<script src="../lib/config.js"></script>
+<script src="../lib/lang/de.js"></script>
+<script src="../lib/lang/fr.js"></script>
+<script src="../lib/lang/es.js"></script>
+<script src="../lib/lang/zh.js"></script>
+<script src="../lib/lang/ru.js"></script>
+<script src="../lib/credit.js"></script>
+<script src="../lib/protocol.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

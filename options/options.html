@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maslyon — Settings</title>
+<link rel="stylesheet" href="../lib/theme.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="mo-page">
+  <header class="mo-head">
+    <span class="mo-dot" aria-hidden="true"></span>
+    <div class="mo-head-text">
+      <h1>Maslyon</h1>
+      <p data-i18n="pageSub">Ayarlar, geçmiş kayıtlar ve veri yönetimi</p>
+    </div>
+  </header>
+
+  <section class="mo-card">
+    <h2 data-i18n="accountH">Hesap</h2>
+    <p class="mo-note" data-i18n="accountNote">Aynı tarayıcıda birden fazla Instagram hesabı kullandıysan, hangi hesabın verilerini göreceğini buradan seç. Kayıtlar hesaplar arasında karışmaz.</p>
+    <label class="mo-field mo-field--wide">
+      <span class="mo-label" data-i18n="accountLabel">Görüntülenen hesap</span>
+      <select data-account-picker data-account-select hidden></select>
+    </label>
+  </section>
+
+  <section class="mo-card">
+    <h2 data-i18n="speedH">Tarama ve takip bırakma hızı</h2>
+    <p class="mo-note" data-i18n="speedNote">Hızlı profiller daha çabuk biter ama Instagram'ın hesabını geçici olarak kısıtlama ihtimalini artırır. Emin değilsen Dengeli'de kal.</p>
+    <div class="mo-profiles" role="group">
+      <button type="button" class="mo-profile" data-profile="safe" aria-pressed="false">
+        <strong data-i18n="profileSafe">Güvenli</strong>
+        <span data-i18n="profileSafeDesc">En yavaş, en az riskli</span>
+      </button>
+      <button type="button" class="mo-profile" data-profile="balanced" aria-pressed="false">
+        <strong data-i18n="profileBalanced">Dengeli</strong>
+        <span data-i18n="profileBalancedDesc">Önerilen</span>
+      </button>
+      <button type="button" class="mo-profile" data-profile="fast" aria-pressed="false">
+        <strong data-i18n="profileFast">Hızlı</strong>
+        <span data-i18n="profileFastDesc">Daha hızlı, daha riskli</span>
+      </button>
+    </div>
+    <p class="mo-custom" data-profile-custom hidden data-i18n="profileCustom">Özel ayar kullanılıyor</p>
+
+    <details class="mo-advanced">
+      <summary data-i18n="advanced">Gelişmiş süreler (ms)</summary>
+      <div class="mo-grid">
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelScanDelayMin">Min tarama gecikmesi</span>
+          <input type="number" min="200" max="60000" step="100" data-setting="scanDelayMin">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelScanDelayMax">Maks tarama gecikmesi</span>
+          <input type="number" min="200" max="60000" step="100" data-setting="scanDelayMax">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelScanPauseEveryPages">Her N sayfada uzun mola</span>
+          <input type="number" min="0" max="100" step="1" data-setting="scanPauseEveryPages">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelScanPauseMs">Uzun mola süresi</span>
+          <input type="number" min="0" max="600000" step="1000" data-setting="scanPauseMs">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelUnfollowDelayMin">Min takip bırakma gecikmesi</span>
+          <input type="number" min="1000" max="600000" step="1000" data-setting="unfollowDelayMin">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelUnfollowDelayMax">Maks takip bırakma gecikmesi</span>
+          <input type="number" min="1000" max="600000" step="1000" data-setting="unfollowDelayMax">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelUnfollowPauseEvery">Her N takip bırakmada mola</span>
+          <input type="number" min="0" max="200" step="1" data-setting="unfollowPauseEvery">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelUnfollowPauseMs">Mola süresi</span>
+          <input type="number" min="0" max="3600000" step="1000" data-setting="unfollowPauseMs">
+        </label>
+        <label class="mo-field">
+          <span class="mo-label" data-i18n="labelUnfollowMaxPerRun">Tur başına en fazla takip bırakma</span>
+          <input type="number" min="1" max="500" step="1" data-setting="unfollowMaxPerRun">
+        </label>
+      </div>
+      <div class="mo-buttons mo-buttons--tail">
+        <button type="button" class="mo-btn" data-action="restore-defaults" data-i18n="restoreDefaults">Varsayılana dön</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="mo-card">
+    <h2 data-i18n="langH">Dil</h2>
+    <p class="mo-note" data-i18n="langNote">Panelin, açılır pencerenin ve bu sayfanın dili.</p>
+    <label class="mo-field mo-field--wide">
+      <span class="mo-label" data-i18n="langLabel">Arayüz dili</span>
+      <select data-setting="language">
+        <option value="en">English</option>
+        <option value="tr">Türkçe</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="zh">中文</option>
+        <option value="ru">Русский</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="mo-card">
+    <h2 data-i18n="histH">Geçmiş kayıtlar</h2>
+    <p class="mo-note" data-i18n="histNote">Her tarama tarihli bir kayıt olarak saklanır. Karşılaştırmalar ve grafikler bu kayıtlardan üretilir.</p>
+    <div class="mo-tablewrap">
+      <table class="mo-table">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="colDate">Tarih</th>
+            <th scope="col" data-i18n="colFollowers">Takipçi</th>
+            <th scope="col" data-i18n="colFollowing">Takip</th>
+            <th scope="col"><span class="mo-sr" data-i18n="colAction">İşlem</span></th>
+          </tr>
+        </thead>
+        <tbody data-history></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mo-card">
+    <h2 data-i18n="dataH">Veriler</h2>
+    <p class="mo-note" data-i18n="dataNote">Kayıtlarını JSON olarak dışa aktarabilir, daha önce aldığın dosyaları geri yükleyebilir veya her şeyi silebilirsin.</p>
+    <div class="mo-buttons">
+      <button type="button" class="mo-btn" data-action="export" data-i18n="exportBtn">JSON olarak dışa aktar</button>
+      <button type="button" class="mo-btn" data-action="import" data-i18n="importBtn">JSON içe aktar</button>
+    </div>
+    <input type="file" accept="application/json,.json" data-import-file hidden>
+    <p class="mo-note mo-note--hint" data-import-hint hidden></p>
+    <div class="mo-danger">
+      <p class="mo-danger-title" data-i18n="dangerTitle">Tüm verileri sil</p>
+      <p class="mo-note" data-i18n-word="dangerNote">Bu işlem geri alınamaz. Devam etmek için kutuya <strong data-confirm-word>SİL</strong> yaz ve butona bas.</p>
+      <div class="mo-danger-row">
+        <input type="text" class="mo-confirm-input" data-clear-confirm autocomplete="off" spellcheck="false" data-i18n-aria="clearAria" aria-label="Silme onayı">
+        <button type="button" class="mo-btn mo-btn--danger" data-action="clear" data-i18n="clearBtn">Verileri sil</button>
+      </div>
+    </div>
+    <p class="mo-status" data-status role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="mo-card mo-card--privacy">
+    <h2 data-i18n="privH">Gizlilik</h2>
+    <p data-i18n="priv1">Bu eklentinin topladığı her şey tarayıcında, kendi cihazında kalır. Takip listeleri, takipçi listeleri ve tarama kayıtları yalnızca bu tarayıcı profilinin yerel deposunda tutulur.</p>
+    <p data-i18n="priv2">Hiçbir veri hiçbir sunucuya yüklenmez. Analiz, ölçümleme, izleme veya kullanım istatistiği yoktur. Reklam ağı, harici yazı tipi, harici betik veya CDN bağlantısı kullanılmaz.</p>
+    <p data-i18n="priv3">Eklentinin yaptığı tek ağ isteği instagram.com adresinedir ve bu istekler tarayıcında zaten açık olan Instagram oturumunla yapılır. Şifren istenmez, saklanmaz ve görülmez.</p>
+    <p data-i18n="priv4">Verilerini istediğin an bu sayfadan dışa aktarabilir ya da kalıcı olarak silebilirsin. Eklentiyi kaldırdığında saklanan kayıtlar da tarayıcıyla birlikte silinir.</p>
+  </section>
+
+  <div data-credit></div>
+  <footer class="mo-foot">Maslyon · v2.0.0</footer>
+</div>
+<script src="../lib/config.js"></script>
+<script src="../lib/lang/de.js"></script>
+<script src="../lib/lang/fr.js"></script>
+<script src="../lib/lang/es.js"></script>
+<script src="../lib/lang/zh.js"></script>
+<script src="../lib/lang/ru.js"></script>
+<script src="../lib/credit.js"></script>
+<script src="../lib/protocol.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

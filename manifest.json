@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Followers Control Panel by Maslyon",
+  "version": "1.0.0",
+  "description": "See who doesn't follow you back on Instagram, track follower changes and unfollow safely. Private and open source.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Maslyon",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "lib/config.js",
+        "lib/lang/de.js",
+        "lib/lang/fr.js",
+        "lib/lang/es.js",
+        "lib/lang/zh.js",
+        "lib/lang/ru.js",
+        "lib/credit.js",
+        "lib/analytics.js",
+        "lib/protocol.js",
+        "content/panel.js"
+      ],
+      "css": [
+        "lib/theme.css",
+        "content/panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

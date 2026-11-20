@@ -1,0 +1,62 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; width: 340px; overflow: hidden; background: var(--iu-bg); }
+
+body {
+  color: var(--iu-text);
+  font: 14px/1.5 var(--iu-font);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(120% 55% at 0% 0%, rgba(225,48,108,0.30), transparent 60%),
+    radial-gradient(100% 55% at 100% 100%, rgba(131,58,180,0.32), transparent 60%),
+    var(--iu-bg);
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--iu-accent-line); }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+.mp-shell { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
+
+.mp-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--iu-line); }
+.mp-dot { position: relative; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 10px; background: var(--iu-grad); box-shadow: 0 4px 14px rgba(225,48,108,0.45); }
+.mp-dot::after { content: ""; position: absolute; inset: 8px; border: 2px solid #fff; border-radius: 50%; }
+.mp-head-text { min-width: 0; }
+.mp-head-text strong { display: block; font-size: 16px; font-weight: 700; letter-spacing: 0.01em; }
+.mp-head-text span { display: block; font-size: 12px; color: var(--iu-muted); }
+
+.mp-view { display: flex; flex-direction: column; gap: 12px; }
+.mp-account { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mp-account-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-account-date { font-size: 12px; color: var(--iu-muted); font-variant-numeric: tabular-nums; }
+
+.mp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mp-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px; background: var(--iu-bg-2); border: 1px solid var(--iu-line); border-radius: 14px; }
+.mp-stat--alert { border-color: rgba(255,92,122,0.4); background: rgba(255,92,122,0.08); }
+.mp-stat-val { font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mp-stat--alert .mp-stat-val { color: #ffb3c1; }
+.mp-stat-label { font-size: 12px; color: var(--iu-muted); }
+
+.mp-changes { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--iu-bg-2); border: 1px solid var(--iu-line); border-radius: 14px; }
+.mp-changes-title { font-size: 12px; color: var(--iu-muted); }
+.mp-changes-row { display: flex; gap: 18px; }
+.mp-change { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.mp-change-val { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mp-change--down .mp-change-val { color: #ffb3c1; }
+.mp-change--up .mp-change-val { color: #7ff0bd; }
+.mp-change-label { font-size: 12px; color: var(--iu-muted); }
+
+.mp-empty { align-items: center; gap: 10px; padding: 10px 6px 4px; text-align: center; }
+.mp-empty-mark { width: 52px; height: 52px; border-radius: 16px; background: var(--iu-grad); box-shadow: 0 8px 24px rgba(225,48,108,0.4); }
+.mp-empty-title { margin: 0; font-size: 15px; font-weight: 700; }
+.mp-empty-body { margin: 0; font-size: 13px; line-height: 1.5; color: var(--iu-muted); }
+
+.mp-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--iu-line); }
+.mp-btn { width: 100%; min-height: 44px; padding: 10px 16px; border: 1px solid var(--iu-line-strong); border-radius: 12px; background: var(--iu-bg-2); color: var(--iu-text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: filter 0.18s, transform 0.12s, box-shadow 0.18s; }
+.mp-btn:active { transform: scale(0.98); }
+.mp-btn--primary { background: var(--iu-grad); border-color: transparent; color: #fff; box-shadow: 0 6px 20px rgba(225,48,108,0.38); }
+.mp-btn--primary:hover { filter: brightness(1.1); box-shadow: 0 8px 26px rgba(225,48,108,0.5); }
+.mp-link { padding: 4px 6px; font-size: 12.5px; color: var(--iu-muted); text-decoration: none; border-radius: 6px; transition: color 0.18s; }
+.mp-link:hover { color: var(--iu-accent-2); }
+
+.mp-hint { margin: 0; width: 100%; padding: 9px 12px; font-size: 12.5px; line-height: 1.4; color: #ffd896; background: rgba(255,184,77,0.1); border: 1px solid rgba(255,184,77,0.28); border-radius: 10px; }
