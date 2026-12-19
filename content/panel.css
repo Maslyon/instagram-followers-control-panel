@@ -198,6 +198,12 @@
 #iu-app .iu-cue--bad .iu-cue-num { color: var(--iu-danger); }
 #iu-app .iu-cue--good .iu-cue-num { color: var(--iu-success); }
 #iu-app .iu-cue--info .iu-cue-num { color: var(--iu-accent-2); }
+#iu-app .iu-note-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
 #iu-app .iu-note { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.45; border: 1px solid transparent; }
 #iu-app .iu-note--muted { color: var(--iu-muted); background: var(--iu-bg-2); }
 #iu-app .iu-note--ok { color: #9af3c9; background: rgba(61,220,151,0.1); border-color: rgba(61,220,151,0.25); }

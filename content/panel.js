@@ -18,6 +18,11 @@
   const PANEL_MIN_H = 320;
   const PANEL_MARGIN = 18;
   const MAX_RETRIES = 3;
+  const PAGE_SIZE = 50;
+  const MAX_PAGES = 1200;
+  const MAX_SWEEPS = 5;
+  const RESUME_LIMIT = 40;
+  const DRY_LIMIT = 12;
 
   const I18N = {
     en: {
@@ -174,6 +179,9 @@
       snapshotSaveError: "Snapshot could not be saved: {msg}",
       snapshotEmpty: "Instagram returned nothing for your following list, so no snapshot was saved. Reload instagram.com and try again.",
       partialScan: "Instagram stopped answering part way through this scan, so the lists below are incomplete and nothing was saved. Raise the delays in settings or try again later.",
+      followingGap: "Instagram reports {expected} accounts in your following list but only {got} of them could be read, so nothing was saved. Wait a few minutes and scan again; raising the delays in settings helps.",
+      followerGap: "Instagram reports {expected} followers but only {got} of them could be read, so nothing was saved. Wait a few minutes and scan again; raising the delays in settings helps.",
+      rescanBtn: "Scan again",
       err_unknown: "Something unexpected went wrong.",
       err_account_required: "No account was selected for this action.",
       err_date_required: "The snapshot date is not valid.",
@@ -342,6 +350,9 @@
       snapshotSaveError: "Kayıt oluşturulamadı: {msg}",
       snapshotEmpty: "Instagram takip listen için hiçbir şey döndürmedi, bu yüzden kayıt oluşturulmadı. instagram.com'u yenileyip tekrar dene.",
       partialScan: "Instagram tarama ortasında yanıt vermeyi bıraktı; aşağıdaki listeler eksik ve hiçbir kayıt oluşturulmadı. Ayarlardan gecikmeleri artır ya da daha sonra tekrar dene.",
+      followingGap: "Instagram takip listende {expected} hesap bildiriyor ama bunların yalnızca {got} tanesi okunabildi; bu yüzden kayıt oluşturulmadı. Birkaç dakika bekleyip tekrar tara, ayarlardan gecikmeleri artırmak yardımcı olur.",
+      followerGap: "Instagram {expected} takipçi bildiriyor ama bunların yalnızca {got} tanesi okunabildi; bu yüzden kayıt oluşturulmadı. Birkaç dakika bekleyip tekrar tara, ayarlardan gecikmeleri artırmak yardımcı olur.",
+      rescanBtn: "Tekrar tara",
       err_unknown: "Beklenmeyen bir hata oluştu.",
       err_account_required: "İşlem için bir hesap seçilmedi.",
       err_date_required: "Kayıt tarihi geçersiz.",
@@ -403,7 +414,9 @@
     openSection: "",
     resultTab: "overview",
     snapshotInfo: {},
-    scanTruncated: false
+    scanTruncated: false,
+    expectedCounts: { following: 0, followers: 0 },
+    listGap: null
   };
 
   const goneAccounts = new Set();
@@ -991,6 +1004,14 @@
     strip.classList.toggle("iu-tabs--more", strip.scrollWidth > strip.clientWidth + 1);
   }
 
+  function saveWasBlocked(info) {
+    return Boolean(info && (info.partial || info.gap || info.skippedSave));
+  }
+
+  function rescanButton() {
+    return `<div class="iu-note-action"><button type="button" class="iu-btn iu-btn--primary" data-action="scan">${escapeHTML(t("rescanBtn"))}</button></div>`;
+  }
+
   function note(text, tone) {
     return `<div class="iu-note iu-note--${tone}">${escapeHTML(text)}</div>`;
   }
@@ -1047,11 +1068,13 @@
     if (info.fromStorage) notes.push(note(t("storedViewNote", { date: info.date }), "muted"));
     if (!a.followerDataAvailable) notes.push(note(t("noFollowerData"), "warn"));
     if (info.partial) notes.push(note(t("partialScan"), "err"));
+    if (info.gap) notes.push(note(t(info.gap.kind === "followers" ? "followerGap" : "followingGap", { got: info.gap.got, expected: info.gap.expected }), "err"));
     if (info.skippedSave) notes.push(note(t(info.skippedSave === "empty" ? "snapshotEmpty" : "snapshotSuspicious"), "err"));
     else if (info.savedTo) notes.push(note(t("snapshotSavedDate", { date: info.savedTo }), "ok"));
     else if (info.error) notes.push(note(t("snapshotSaveError", { msg: info.error }), "err"));
     if (c) notes.push(note(t("comparedWith", { date: c.date }), "muted"));
-    else if (a.timeline.length <= 1) notes.push(note(t("firstRunNote"), "muted"));
+    else if (a.timeline.length <= 1 && !saveWasBlocked(info)) notes.push(note(t("firstRunNote"), "muted"));
+    if (saveWasBlocked(info)) notes.push(rescanButton());
 
     const cuesHTML = cues
       ? `<div class="iu-cues">${cues}</div>`
@@ -1359,6 +1382,7 @@
   }
 
   function bindResults(body) {
+    body.querySelector("[data-action='scan']")?.addEventListener("click", startScan);
     body.querySelectorAll("[data-tab]").forEach((el) => {
       el.addEventListener("click", () => {
         state.resultTab = el.getAttribute("data-tab");
@@ -1553,6 +1577,8 @@
     state.resultTab = "overview";
     state.snapshotInfo = {};
     state.scanTruncated = false;
+    state.expectedCounts = { following: 0, followers: 0 };
+    state.listGap = null;
     state.progress = { current: 0, total: 0, label: "loadingFollowing", note: "" };
     renderBody();
     try {
@@ -1600,6 +1626,12 @@
 
     if (state.scanTruncated) {
       state.snapshotInfo.partial = true;
+      state.analytics.changes = null;
+      return;
+    }
+
+    if (state.listGap) {
+      state.snapshotInfo.gap = state.listGap;
       state.analytics.changes = null;
       return;
     }
@@ -1665,10 +1697,13 @@
   }
 
   async function fetchGraph(viewerId, onPage) {
+    const counts = await fetchProfileCounts(viewerId);
+    state.expectedCounts = counts;
+    state.listGap = null;
     let following = [];
     let fetchError = null;
     try {
-      following = await fetchFriendshipList(viewerId, "following", (list) => onPage(list, 0));
+      following = await fetchFriendshipList(viewerId, "following", (list) => onPage(list, counts.following), counts.following);
     } catch (error) {
       fetchError = error;
     }
@@ -1678,17 +1713,23 @@
     }
     if (!following.length) throw fetchError || new Error(t("emptyFollowing"));
     if (state.scanCancelled) return { following, followers: null };
+    if (isShort(following.length, counts.following)) {
+      state.listGap = { kind: "following", got: following.length, expected: counts.following };
+    }
 
-    state.progress = { current: 0, total: 0, label: "loadingFollowers", note: "" };
+    state.progress = { current: 0, total: counts.followers, label: "loadingFollowers", note: "" };
     updateProgressDOM();
     let followers = [];
     try {
       followers = await fetchFriendshipList(viewerId, "followers", (list) => {
-        state.progress = { current: list.length, total: 0, label: "loadingFollowers", note: "" };
+        state.progress = { current: list.length, total: counts.followers, label: "loadingFollowers", note: "" };
         updateProgressDOM();
-      });
+      }, counts.followers);
     } catch { followers = []; }
     if (!followers.length) return { following, followers: null };
+    if (!state.listGap && isShort(followers.length, counts.followers)) {
+      state.listGap = { kind: "followers", got: followers.length, expected: counts.followers };
+    }
     const followerIds = new Set(followers.map((u) => u.id));
     return {
       following: following.map((u) => ({ ...u, follows_viewer: followerIds.has(u.id) })),
@@ -1696,36 +1737,118 @@
     };
   }
 
-  async function fetchFriendshipList(viewerId, kind, onPage) {
+  async function fetchProfileCounts(viewerId) {
+    const empty = { following: 0, followers: 0 };
+    try {
+      const json = await igFetch(`/api/v1/users/${encodeURIComponent(viewerId)}/info/`);
+      const user = json && json.user ? json.user : null;
+      if (!user) return empty;
+      const following = Number(user.following_count);
+      const followers = Number(user.follower_count);
+      return {
+        following: Number.isFinite(following) && following > 0 ? Math.floor(following) : 0,
+        followers: Number.isFinite(followers) && followers > 0 ? Math.floor(followers) : 0
+      };
+    } catch {
+      return empty;
+    }
+  }
+
+  function isShort(got, expected) {
+    if (!expected || expected <= 0) return false;
+    return got < expected - Math.max(2, Math.ceil(expected * 0.02));
+  }
+
+  async function fetchFriendshipList(viewerId, kind, onPage, expected) {
+    const seen = new Set();
     const results = [];
+    const target = Number.isFinite(expected) && expected > 0 ? expected : 0;
+    let sweep = 0;
+    let idle = 0;
+    while (true) {
+      const before = results.length;
+      let outcome;
+      try {
+        outcome = await friendshipPass(viewerId, kind, seen, results, onPage, target);
+      } catch (error) {
+        if (!results.length) throw error;
+        state.scanTruncated = true;
+        break;
+      }
+      if (state.scanCancelled) break;
+      if (outcome.truncated) { state.scanTruncated = true; break; }
+      if (!target || results.length >= target) break;
+      if (results.length === before) {
+        idle += 1;
+        if (idle >= 2) break;
+      } else {
+        idle = 0;
+      }
+      sweep += 1;
+      if (sweep >= MAX_SWEEPS) break;
+      await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
+    }
+    return results;
+  }
+
+  async function friendshipPass(viewerId, kind, seen, results, onPage, target) {
+    const asked = new Set();
     let maxId = "";
     let page = 0;
+    let resumes = 0;
+    let dry = 0;
     while (true) {
       await waitWhile(() => state.scanPaused && !state.scanCancelled);
-      if (state.scanCancelled) return dedupe(results);
-      const params = new URLSearchParams({ count: "50" });
+      if (state.scanCancelled) return { truncated: false };
+      const key = maxId || "0";
+      if (asked.has(key)) return { truncated: false };
+      asked.add(key);
+      const params = new URLSearchParams({ count: String(PAGE_SIZE), search_surface: "follow_list_page" });
       if (maxId) params.set("max_id", maxId);
       let json;
       try {
         json = await igFetch(`/api/v1/friendships/${viewerId}/${kind}/?${params.toString()}`);
       } catch (error) {
-        if (results.length) { state.scanTruncated = true; break; }
+        if (results.length) return { truncated: true };
         throw error;
       }
       const users = Array.isArray(json?.users)
         ? json.users.map(normalizeUser).filter((u) => u.id && u.username)
         : [];
-      results.push(...users);
+      let added = 0;
+      for (const user of users) {
+        if (seen.has(user.id)) continue;
+        seen.add(user.id);
+        results.push(user);
+        added += 1;
+      }
       onPage(results);
-      maxId = json?.next_max_id ? String(json.next_max_id) : "";
+      const base = maxId && /^\d+$/.test(maxId) ? Number(maxId) : 0;
+      const offsetKnown = !maxId || /^\d+$/.test(maxId);
+      const have = base + users.length;
+      const raw = json ? json.next_max_id : null;
+      let next = raw === 0 || raw ? String(raw) : "";
+      if (offsetKnown && next && /^\d+$/.test(next) && Number(next) > have) next = String(have);
+      if (offsetKnown && !next && users.length && target > 0 && results.length < target && resumes < RESUME_LIMIT) {
+        resumes += 1;
+        next = String(have);
+      }
+      if (!next || !users.length) return { truncated: false };
+      if (maxId && offsetKnown && /^\d+$/.test(next) && Number(next) <= base) return { truncated: false };
+      if (added === 0) {
+        dry += 1;
+        if (dry > DRY_LIMIT) return { truncated: false };
+      } else {
+        dry = 0;
+      }
       page += 1;
-      if (!maxId || !users.length) break;
+      if (page >= MAX_PAGES) return { truncated: true };
+      maxId = next;
       await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
       if (state.timings.scanPauseEveryPages > 0 && page % state.timings.scanPauseEveryPages === 0) {
         await sleepWithCountdown(state.timings.scanPauseMs, "cooldownIn");
       }
     }
-    return dedupe(results);
   }
 
   async function fetchFollowingLegacy(viewerId, onPage) {
