@@ -20,7 +20,8 @@
   const MAX_RETRIES = 3;
   const PAGE_SIZE = 50;
   const MAX_PAGES = 1200;
-  const MAX_SWEEPS = 5;
+  const MAX_SWEEPS = 3;
+  const MIN_BUDGET = 12;
   const RESUME_LIMIT = 40;
   const DRY_LIMIT = 12;
 
@@ -1740,7 +1741,12 @@
   async function fetchProfileCounts(viewerId) {
     const empty = { following: 0, followers: 0 };
     try {
-      const json = await igFetch(`/api/v1/users/${encodeURIComponent(viewerId)}/info/`);
+      const response = await fetch(`/api/v1/users/${encodeURIComponent(viewerId)}/info/`, {
+        credentials: "include",
+        headers: IG_HEADERS
+      });
+      if (!response.ok) return empty;
+      const json = await response.json();
       const user = json && json.user ? json.user : null;
       if (!user) return empty;
       const following = Number(user.following_count);
@@ -1763,8 +1769,9 @@
     const seen = new Set();
     const results = [];
     const target = Number.isFinite(expected) && expected > 0 ? expected : 0;
+    const budget = Math.max(MIN_BUDGET, Math.ceil((target || PAGE_SIZE) / PAGE_SIZE) * 2);
     let sweep = 0;
-    let idle = 0;
+    let spent = 0;
     while (true) {
       const before = results.length;
       let outcome;
@@ -1777,13 +1784,10 @@
       }
       if (state.scanCancelled) break;
       if (outcome.truncated) { state.scanTruncated = true; break; }
-      if (!target || results.length >= target) break;
-      if (results.length === before) {
-        idle += 1;
-        if (idle >= 2) break;
-      } else {
-        idle = 0;
-      }
+      spent += outcome.pages;
+      if (!isShort(results.length, target)) break;
+      if (results.length === before) break;
+      if (spent >= budget) break;
       sweep += 1;
       if (sweep >= MAX_SWEEPS) break;
       await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
@@ -1799,17 +1803,17 @@
     let dry = 0;
     while (true) {
       await waitWhile(() => state.scanPaused && !state.scanCancelled);
-      if (state.scanCancelled) return { truncated: false };
+      if (state.scanCancelled) return { truncated: false, pages: page };
       const key = maxId || "0";
-      if (asked.has(key)) return { truncated: false };
+      if (asked.has(key)) return { truncated: false, pages: page };
       asked.add(key);
-      const params = new URLSearchParams({ count: String(PAGE_SIZE), search_surface: "follow_list_page" });
+      const params = new URLSearchParams({ count: String(PAGE_SIZE) });
       if (maxId) params.set("max_id", maxId);
       let json;
       try {
         json = await igFetch(`/api/v1/friendships/${viewerId}/${kind}/?${params.toString()}`);
       } catch (error) {
-        if (results.length) return { truncated: true };
+        if (results.length) return { truncated: true, pages: page };
         throw error;
       }
       const users = Array.isArray(json?.users)
@@ -1833,16 +1837,16 @@
         resumes += 1;
         next = String(have);
       }
-      if (!next || !users.length) return { truncated: false };
-      if (maxId && offsetKnown && /^\d+$/.test(next) && Number(next) <= base) return { truncated: false };
+      if (!next || !users.length) return { truncated: false, pages: page };
+      if (maxId && offsetKnown && /^\d+$/.test(next) && Number(next) <= base) return { truncated: false, pages: page };
       if (added === 0) {
         dry += 1;
-        if (dry > DRY_LIMIT) return { truncated: false };
+        if (dry > DRY_LIMIT) return { truncated: false, pages: page };
       } else {
         dry = 0;
       }
       page += 1;
-      if (page >= MAX_PAGES) return { truncated: true };
+      if (page >= MAX_PAGES) return { truncated: true, pages: page };
       maxId = next;
       await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
       if (state.timings.scanPauseEveryPages > 0 && page % state.timings.scanPauseEveryPages === 0) {
