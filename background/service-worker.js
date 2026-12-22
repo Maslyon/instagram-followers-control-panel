@@ -238,14 +238,37 @@ async function listAccounts() {
   return records;
 }
 
-async function refreshAccount(accountId, username) {
-  const latest = (await readLatestSnapshots(accountId, 1))[0] || null;
+function readIdList(value) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map(readAccountId).filter(Boolean))];
+}
+
+function mergeRelation(existing, relation) {
+  const incoming = relation || {};
+  let self = incoming.self !== false;
+  if (existing && incoming.self !== true) self = existing.self !== false;
+  const trackedBy = readIdList([...readIdList(existing && existing.trackedBy), ...readIdList(incoming.trackedBy)]);
+  return { self, trackedBy };
+}
+
+function followerDelta(latest, previous) {
+  if (!previous || !Array.isArray(latest.followers) || !Array.isArray(previous.followers)) {
+    return { newFollowers: null, lostFollowers: null };
+  }
+  const diff = analytics.diffLists(previous.followers, latest.followers);
+  return { newFollowers: diff.gained.length, lostFollowers: diff.lost.length };
+}
+
+async function refreshAccount(accountId, username, relation) {
+  const [latest, previous] = await readLatestSnapshots(accountId, 2);
   if (!latest) {
     await deleteAccount(accountId);
     return null;
   }
   const existing = await getAccount(accountId);
   const record = {
+    ...mergeRelation(existing, relation),
+    ...followerDelta(latest, previous),
     accountId,
     username: username || latest.username || (existing && existing.username) || "",
     lastScan: latest.date,
@@ -330,7 +353,7 @@ function collectCandidates(payload, inheritedAccountId) {
   return [{ raw: payload, accountId: scopedAccountId }];
 }
 
-function collectUsernames(payload) {
+function collectAccounts(payload) {
   const map = {};
   const visit = (value) => {
     if (Array.isArray(value)) {
@@ -342,7 +365,14 @@ function collectUsernames(payload) {
     value.accounts.forEach((account) => {
       if (!isPlainObject(account)) return;
       const id = readAccountId(account.accountId);
-      if (id && typeof account.username === "string" && account.username) map[id] = account.username;
+      if (!id) return;
+      map[id] = {
+        username: typeof account.username === "string" ? account.username : "",
+        relation: {
+          self: typeof account.self === "boolean" ? account.self : undefined,
+          trackedBy: readIdList(account.trackedBy)
+        }
+      };
     });
   };
   visit(payload);
@@ -392,8 +422,27 @@ async function handleAccountsList() {
     username: account.username || "",
     lastScan: account.lastScan || "",
     followingCount: account.followingCount === undefined ? null : account.followingCount,
-    followersCount: account.followersCount === undefined ? null : account.followersCount
+    followersCount: account.followersCount === undefined ? null : account.followersCount,
+    newFollowers: typeof account.newFollowers === "number" ? account.newFollowers : null,
+    lostFollowers: typeof account.lostFollowers === "number" ? account.lostFollowers : null,
+    self: account.self !== false,
+    trackedBy: readIdList(account.trackedBy)
   }));
+}
+
+async function handleAccountUntrack(message) {
+  const accountId = requireAccountId(message);
+  const viewerId = readAccountId(message.viewerId);
+  const account = await getAccount(accountId);
+  if (!account) return { removed: false, cleared: 0 };
+  const trackedBy = readIdList(account.trackedBy).filter((id) => id !== viewerId);
+  if (account.self !== false || trackedBy.length) {
+    await putAccount({ ...account, trackedBy });
+    return { removed: true, cleared: 0 };
+  }
+  const keys = await readSnapshotKeys(accountId);
+  await removeSnapshots(keys, accountId);
+  return { removed: true, cleared: keys.length };
 }
 
 async function handleSnapshotSave(message) {
@@ -414,7 +463,9 @@ async function handleSnapshotSave(message) {
   const parsed = analytics.parseSnapshot(payload.date, payload);
   const record = { accountId, username, ...parsed };
   await putSnapshots([record]);
-  await refreshAccount(accountId, username);
+  const viewerId = readAccountId(message.viewerId);
+  const other = Boolean(viewerId) && viewerId !== accountId;
+  await refreshAccount(accountId, username, other ? { self: false, trackedBy: [viewerId] } : { self: true });
   return { date: record.date, saved: true, skipped: null };
 }
 
@@ -451,7 +502,8 @@ async function handleSummaryGet(message) {
   let accountId = readAccountId(message && message.accountId);
   if (!accountId) {
     const accounts = await listAccounts();
-    accountId = accounts.length ? accounts[0].accountId : "";
+    const own = accounts.find((account) => account.self !== false);
+    accountId = own ? own.accountId : "";
   }
   if (!accountId) return null;
 
@@ -498,7 +550,7 @@ async function handleDataImport(message) {
   const candidates = collectCandidates(payload, "");
   if (!candidates.length) throw failure("import_empty");
 
-  const usernames = collectUsernames(payload);
+  const described = collectAccounts(payload);
   const messageAccountId = readAccountId(message && message.accountId);
   const accounts = await listAccounts();
   const soleAccountId = accounts.length === 1 ? accounts[0].accountId : "";
@@ -522,7 +574,7 @@ async function handleDataImport(message) {
     if (!accountId) {
       throw failure("account_unresolved");
     }
-    const username = (typeof raw.username === "string" && raw.username) || usernames[accountId] || "";
+    const username = (typeof raw.username === "string" && raw.username) || (described[accountId] && described[accountId].username) || "";
     prepared.push({ accountId, username, ...parsed });
   });
 
@@ -547,7 +599,7 @@ async function handleDataImport(message) {
   const touched = [...new Set(records.map((record) => record.accountId))];
   for (const accountId of touched) {
     const named = records.filter((record) => record.accountId === accountId && record.username)[0];
-    await refreshAccount(accountId, named ? named.username : "");
+    await refreshAccount(accountId, named ? named.username : "", described[accountId] && described[accountId].relation);
   }
 
   return { imported: records.length, skipped };
@@ -571,6 +623,7 @@ const HANDLERS = {
   "settings.get": handleSettingsGet,
   "settings.set": handleSettingsSet,
   "accounts.list": handleAccountsList,
+  "account.untrack": handleAccountUntrack,
   "snapshot.save": handleSnapshotSave,
   "history.list": handleHistoryList,
   "history.full": handleHistoryFull,

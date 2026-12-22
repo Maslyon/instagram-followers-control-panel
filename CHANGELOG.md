@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - Unreleased
+
+### Added
+- Analyse other accounts: type a username or paste a profile link. Each account keeps its own scans, so the next scan shows its lost and new followers.
+- A home screen with your own account, the other accounts you scanned, their latest numbers and the change since the scan before.
+- Remove an account from the list together with its saved scans.
+- Clear messages when an account does not exist, is private and not followed by you, or is so large that Instagram only shows part of its list. Nothing is saved in these cases.
+
+### Changed
+- Unfollow, selection and hiding are only available for your own account.
+- The toolbar popup always shows your own account. The settings page groups your accounts and other accounts.
+- Exporting now covers every account, and "Delete all data" deletes every account. Before, both only covered the account selected on the settings page.
+- Your username is read from the open Instagram page instead of an extra request that Instagram often refused.
+
+### Fixed
+- The minimized panel showed the wrong number of non-followers for saved scans.
+
 ## [1.0.3] - 2026-12-23
 
 ### Fixed

@@ -9,7 +9,9 @@
     tr: {
       pageSub: "Ayarlar, geçmiş kayıtlar ve veri yönetimi",
       accountH: "Hesap",
-      accountNote: "Aynı tarayıcıda birden fazla Instagram hesabı kullandıysan, hangi hesabın verilerini göreceğini buradan seç. Kayıtlar hesaplar arasında karışmaz.",
+      accountNote: "Hangi hesabın kayıtlarını göreceğini buradan seç: kendi hesapların veya kullanıcı adıyla taradığın hesaplar. Kayıtlar hesaplar arasında karışmaz.",
+      groupMine: "Benim hesaplarım",
+      groupOthers: "Diğer hesaplar",
       accountLabel: "Görüntülenen hesap",
       speedH: "Tarama ve takip bırakma hızı",
       speedNote: "Hızlı profiller daha çabuk biter ama Instagram'ın hesabını geçici olarak kısıtlama ihtimalini artırır. Emin değilsen Dengeli'de kal.",
@@ -93,7 +95,9 @@
     en: {
       pageSub: "Settings, history and data management",
       accountH: "Account",
-      accountNote: "If you used more than one Instagram account in this browser, pick whose data to view here. Records never mix between accounts.",
+      accountNote: "Pick whose saved scans to view here: your own accounts or accounts you scanned by username. Records never mix between accounts.",
+      groupMine: "My accounts",
+      groupOthers: "Other accounts",
       accountLabel: "Account shown",
       speedH: "Scan and unfollow speed",
       speedNote: "Faster profiles finish sooner but make Instagram more likely to temporarily limit your account. If unsure, stay on Balanced.",
@@ -492,11 +496,21 @@
     const select = dom.accountSelect;
     if (!select || select.tagName !== "SELECT") return;
     select.innerHTML = "";
-    accounts.forEach((account) => {
-      const option = document.createElement("option");
-      option.value = String(account.accountId);
-      option.textContent = accountLabel(account);
-      select.appendChild(option);
+    const groups = [
+      ["groupMine", accounts.filter((account) => account.self !== false)],
+      ["groupOthers", accounts.filter((account) => account.self === false)]
+    ];
+    groups.forEach(([key, members]) => {
+      if (!members.length) return;
+      const group = document.createElement("optgroup");
+      group.label = t(key);
+      members.forEach((account) => {
+        const option = document.createElement("option");
+        option.value = String(account.accountId);
+        option.textContent = accountLabel(account);
+        group.appendChild(option);
+      });
+      select.appendChild(group);
     });
     if (currentAccountId) select.value = currentAccountId;
     if (dom.accountPicker) {
@@ -584,7 +598,7 @@
 
   async function exportData() {
     try {
-      const payload = await send("data.export", { accountId: currentAccountId || null });
+      const payload = await send("data.export", { accountId: null });
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -641,7 +655,7 @@
       return;
     }
     try {
-      const result = await send("data.clear", { accountId: currentAccountId || null });
+      const result = await send("data.clear", { accountId: null });
       status(t("cleared", { count: result && typeof result.cleared === "number" ? result.cleared : 0 }), "ok");
       if (dom.clearInput) dom.clearInput.value = "";
       await loadAccounts();
@@ -668,7 +682,8 @@
     }
     const known = accounts.some((account) => String(account.accountId) === currentAccountId);
     if (!known) {
-      const newest = accounts
+      const own = accounts.filter((account) => account.self !== false);
+      const newest = (own.length ? own : accounts)
         .slice()
         .sort((a, b) => String(b.lastScan || "").localeCompare(String(a.lastScan || "")))[0];
       currentAccountId = newest ? String(newest.accountId) : "";

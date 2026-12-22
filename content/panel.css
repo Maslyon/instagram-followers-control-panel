@@ -163,10 +163,6 @@
 #iu-app .iu-pill-dot--error { background: var(--iu-danger); }
 @keyframes iu-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-#iu-app .iu-stored { width: 100%; margin-top: 14px; padding: 14px; background: var(--iu-bg-2); border: 1px solid var(--iu-line); border-radius: 14px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
-#iu-app .iu-stored-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-#iu-app .iu-stored-head strong { font-size: 13px; font-weight: 700; }
-#iu-app .iu-stored-line { font-size: 12.5px; color: var(--iu-muted); }
 
 #iu-app .iu-resize { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; cursor: nwse-resize; z-index: 6; touch-action: none; }
 #iu-app .iu-resize::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 9px; height: 9px; border-right: 2px solid var(--iu-muted); border-bottom: 2px solid var(--iu-muted); border-radius: 0 0 4px 0; opacity: 0.6; transition: opacity 0.18s, border-color 0.18s; }
@@ -198,12 +194,6 @@
 #iu-app .iu-cue--bad .iu-cue-num { color: var(--iu-danger); }
 #iu-app .iu-cue--good .iu-cue-num { color: var(--iu-success); }
 #iu-app .iu-cue--info .iu-cue-num { color: var(--iu-accent-2); }
-#iu-app .iu-note-action {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 8px;
-}
-
 #iu-app .iu-note { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.45; border: 1px solid transparent; }
 #iu-app .iu-note--muted { color: var(--iu-muted); background: var(--iu-bg-2); }
 #iu-app .iu-note--ok { color: #9af3c9; background: rgba(61,220,151,0.1); border-color: rgba(61,220,151,0.25); }
@@ -251,3 +241,34 @@
 #iu-app .iu-lang small { font-size: 11px; font-weight: 700; color: var(--iu-muted); letter-spacing: 0.06em; }
 #iu-app .iu-lang:hover { background: var(--iu-bg-3); }
 #iu-app .iu-lang--on { border-color: var(--iu-accent); background: var(--iu-accent-soft); box-shadow: inset 0 0 0 1px var(--iu-accent); }
+
+#iu-app .iu-home { gap: 20px; }
+#iu-app .iu-home-group { display: flex; flex-direction: column; gap: 8px; }
+#iu-app .iu-home-title { display: block; margin: 0; font-size: 13px; font-weight: 700; color: var(--iu-text); }
+#iu-app .iu-home-empty { margin: 0; font-size: 12.5px; color: var(--iu-muted); }
+#iu-app .iu-find { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+#iu-app .iu-find-row { display: flex; gap: 8px; }
+#iu-app .iu-find-row .iu-search { flex: 1 1 auto; min-width: 0; }
+#iu-app .iu-find-row .iu-btn { flex: 0 0 auto; min-height: 40px; }
+#iu-app .iu-acct { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 6px; border: 1px solid var(--iu-line); border-radius: 14px; background: var(--iu-bg-2); }
+#iu-app .iu-acct-main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 6px; border: none; border-radius: 10px; background: transparent; color: var(--iu-text); text-align: left; transition: background 0.18s; }
+#iu-app .iu-acct-main:hover { background: var(--iu-bg-3); }
+#iu-app .iu-acct-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#iu-app .iu-acct-text strong { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#iu-app .iu-acct-sub { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 12.5px; color: var(--iu-muted); font-variant-numeric: tabular-nums; }
+#iu-app .iu-acct-change { font-weight: 700; }
+#iu-app .iu-acct-change--up { color: #7ff0bd; }
+#iu-app .iu-acct-change--down { color: #ffb3c1; }
+#iu-app .iu-acct > .iu-btn, #iu-app .iu-acct > .iu-icon-btn { flex: 0 0 auto; }
+#iu-app .iu-first { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border: 1px solid var(--iu-line); border-radius: 14px; background: var(--iu-bg-2); }
+#iu-app .iu-first p { margin: 0; font-size: 12.5px; color: var(--iu-muted); }
+#iu-app .iu-subject { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px 0 10px; }
+#iu-app .iu-subject-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+#iu-app .iu-subject-text strong { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#iu-app .iu-subject-text span { font-size: 11.5px; color: var(--iu-muted); }
+#iu-app .iu-progress-who { font-size: 13px; font-weight: 700; color: var(--iu-accent-2); }
+#iu-app .iu-home { container-type: inline-size; }
+@container (max-width: 380px) {
+  #iu-app .iu-acct .iu-ava { display: none; }
+  #iu-app .iu-acct .iu-btn { padding: 6px 9px; }
+}

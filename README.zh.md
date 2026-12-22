@@ -4,7 +4,7 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **中文** · [Русский](README.ru.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-1.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-2.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
 
 </div>
 
@@ -18,6 +18,7 @@
 
 - **未回关**：你关注了但没有回关你的账号，支持搜索、筛选和一键复制
 - **谁取消了关注**：将每次扫描与上一次对比，列出流失的粉丝、新粉丝和消失的账号
+- **其他账号**：输入用户名即可分析其他账号，单独保存其扫描记录，并在下次查看变化
 - **安全取消关注**：逐个处理并带随机停顿，Instagram 一旦限制就会自动停止
 - **天生注重隐私**：一切都留在你的浏览器里，没有服务器、没有跟踪、没有广告
 - **7 种语言**：English、Türkçe、Deutsch、Français、Español、中文、Русский
@@ -193,7 +194,7 @@ Instagram 不再返回该主页。账号可能已被停用、删除，或已将�
 <details>
 <summary><b>支持私密账号吗？</b></summary>
 
-支持。你关注的私密账号会带有“私密”标签。
+支持。你关注的私密账号会带有“私密”标签。若要扫描私密账号本身，你必须已关注它；否则 Instagram 会返回空列表，且不会保存任何内容。超大账号也无法扫描，因为 Instagram 只显示其列表的一小部分。
 
 </details>
 
@@ -259,7 +260,7 @@ Chromium 内核浏览器（Edge、Brave、Opera）理应可用，但未经测试
 
 ## 免责声明
 
-本项目与 Instagram 或 Meta 无任何关联。它仅用于在你自己的浏览器中查看你自己账号的数据。使用风险由你自行承担，并且你必须遵守 Instagram 的条款。
+本项目与 Instagram 或 Meta 无任何关联。它用于在你自己的浏览器中查看你自己的账号，以及 Instagram 本来就向你显示的粉丝列表。请尊重他人的隐私。使用风险由你自行承担，并且你必须遵守 Instagram 的条款。
 
 ---
 

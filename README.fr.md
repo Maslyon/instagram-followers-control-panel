@@ -4,7 +4,7 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [中文](README.zh.md) · [Русский](README.ru.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-1.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-2.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
 
 </div>
 
@@ -18,6 +18,7 @@ Extension Chrome gratuite et open source pour voir **qui ne vous suit pas en ret
 
 - **Pas de retour** : comptes que vous suivez et qui ne vous suivent pas, avec recherche, filtres et copie en un clic
 - **Qui s'est désabonné** : compare chaque analyse à la précédente et liste les abonnés perdus, les nouveaux abonnés et les comptes disparus
+- **Autres comptes** : saisissez un nom d'utilisateur pour analyser un autre compte, enregistrer ses analyses à part et voir ensuite ce qui a changé
 - **Désabonnement sûr** : retire les comptes un par un avec des pauses aléatoires et s'arrête seul si Instagram résiste
 - **Privé par conception** : tout reste dans votre navigateur, sans serveur, sans suivi, sans publicité
 - **7 langues** : English, Türkçe, Deutsch, Français, Español, 中文, Русский
@@ -193,7 +194,7 @@ Instagram ne renvoie plus ce profil. Le compte peut être désactivé, supprimé
 <details>
 <summary><b>Cela fonctionne-t-il avec les comptes privés ?</b></summary>
 
-Oui. Les comptes privés que vous suivez apparaissent avec une étiquette Privé.
+Oui. Les comptes privés que vous suivez apparaissent avec une étiquette Privé. Pour analyser un compte privé lui-même, vous devez le suivre ; sinon Instagram renvoie une liste vide et rien n'est enregistré. Les très grands comptes ne peuvent pas être analysés non plus, car Instagram n'affiche qu'une petite partie de leur liste.
 
 </details>
 
@@ -259,7 +260,7 @@ Publié sous [licence MIT](LICENSE). Copyright (c) 2026 Ibrahim Gökberk Demir (
 
 ## Avertissement
 
-Ce projet n'est affilié ni à Instagram ni à Meta. Il sert à consulter les données de votre propre compte dans votre propre navigateur. Vous l'utilisez sous votre responsabilité et devez respecter les conditions d'Instagram.
+Ce projet n'est affilié ni à Instagram ni à Meta. Il sert à consulter, dans votre propre navigateur, votre propre compte et les listes d'abonnés qu'Instagram vous montre déjà. Respectez la vie privée des autres. Vous l'utilisez sous votre responsabilité et devez respecter les conditions d'Instagram.
 
 ---
 

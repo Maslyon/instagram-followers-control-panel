@@ -4,7 +4,7 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [中文](README.zh.md) · [Русский](README.ru.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-1.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-2.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
 
 </div>
 
@@ -18,6 +18,7 @@ Kostenlose Open-Source-Chrome-Erweiterung, die zeigt, **wer dir auf Instagram ni
 
 - **Kein Follow-back**: Konten, denen du folgst und die dir nicht folgen, mit Suche, Filtern und Ein-Klick-Kopieren
 - **Wer hat entfolgt**: vergleicht jeden Scan mit dem vorigen und listet verlorene Follower, neue Follower und verschwundene Konten
+- **Andere Konten**: Benutzernamen eingeben, ein anderes Konto analysieren, Scans getrennt speichern und beim nächsten Mal die Änderungen sehen
 - **Sicheres Entfolgen**: entfolgt einzeln mit zufälligen Pausen und stoppt selbst, wenn Instagram bremst
 - **Privat von Grund auf**: alles bleibt in deinem Browser, kein Server, kein Tracking, keine Werbung
 - **7 Sprachen**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
@@ -193,7 +194,7 @@ Instagram liefert dieses Profil nicht mehr. Das Konto kann deaktiviert, gelösch
 <details>
 <summary><b>Funktioniert es mit privaten Konten?</b></summary>
 
-Ja. Private Konten, denen du folgst, erscheinen mit einem Privat-Tag.
+Ja. Private Konten, denen du folgst, erscheinen mit einem Privat-Tag. Um ein privates Konto selbst zu scannen, musst du ihm folgen; sonst liefert Instagram eine leere Liste und es wird nichts gespeichert. Auch sehr große Konten lassen sich nicht scannen, weil Instagram nur einen kleinen Teil ihrer Liste zeigt.
 
 </details>
 
@@ -259,7 +260,7 @@ Veröffentlicht unter der [MIT-Lizenz](LICENSE). Copyright (c) 2026 Ibrahim Gök
 
 ## Haftungsausschluss
 
-Dieses Projekt steht in keiner Verbindung zu Instagram oder Meta. Es dient dazu, die Daten deines eigenen Kontos in deinem eigenen Browser anzusehen. Die Nutzung erfolgt auf eigene Verantwortung, und du musst die Bedingungen von Instagram einhalten.
+Dieses Projekt steht in keiner Verbindung zu Instagram oder Meta. Es dient dazu, dein eigenes Konto und Follower-Listen, die Instagram dir ohnehin zeigt, in deinem eigenen Browser anzusehen. Respektiere die Privatsphäre anderer. Die Nutzung erfolgt auf eigene Verantwortung, und du musst die Bedingungen von Instagram einhalten.
 
 ---
 

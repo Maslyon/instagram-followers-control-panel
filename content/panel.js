@@ -22,12 +22,45 @@
   const SAFE_PAGE_SIZE = 50;
   const MAX_PAGES = 1200;
   const MAX_PASSES = 20;
+  const BIG_ACCOUNT = 1000;
+  const USERNAME_PATTERN = /^[a-z0-9._]{1,30}$/;
 
   const I18N = {
     en: {
       title: "Maslyon",
       subtitle: "Instagram control panel",
-      welcomeTitle: "Ready when you are",
+      findTitle: "Look at an account",
+      findPlaceholder: "Username",
+      scanShort: "Scan",
+      mineTitle: "My account",
+      othersTitle: "Other accounts",
+      otherTag: "Other account",
+      othersEmpty: "Accounts you scan by username are listed here. Scan them again later to see what changed.",
+      cardCounts: "{followers} followers · {following} following",
+      cardLost: "Unfollowed",
+      removeAccount: "Remove",
+      removeTitle: "Remove {name}?",
+      removeBody: "This account and all its saved scans are deleted from this browser. This cannot be undone.",
+      backHome: "Back to accounts",
+      findingAccount: "Finding the account",
+      targetInvalid: "Enter a valid username: letters, numbers, dots and underscores only.",
+      targetNotFound: "{name} was not found. Check the spelling; the account may also be closed or may have blocked you.",
+      targetLimited: "Instagram only shows a small part of this account's list, so a correct analysis is not possible. Nothing was saved.",
+      targetUnreadable: "Instagram returned an empty list for this account. It is probably private and you do not follow it. Nothing was saved.",
+      bigAccountNote: "This account has many followers, so the scan can take a while. You can cancel at any time.",
+      loadingFollowing_other: "Loading the accounts they follow",
+      cueNonFollowers_other: "accounts do not follow this account back",
+      cueFans_other: "followers are not followed back by this account",
+      cueLost_other: "accounts unfollowed this account",
+      cueVanished_other: "accounts vanished from its following list",
+      allClear_other: "All clear - everyone this account follows follows it back.",
+      foundNone_other: "Everyone this account follows follows it back.",
+      fansSummary_other: "{count} accounts follow this account without being followed back",
+      chLost_other: "Unfollowed this account",
+      chVanished_other: "Gone from its following list",
+      chNewFollowing_other: "Newly followed by this account",
+      followingGap_other: "Instagram reports {expected} accounts in this following list but only {got} of them could be read, so nothing was saved. Wait a few minutes and scan again; raising the delays in settings helps.",
+      snapshotEmpty_other: "Instagram returned nothing for this following list, so no snapshot was saved. Reload instagram.com and try again.",
       welcomeBody: "We'll scan only the people you follow and use Instagram's follow-back status to keep the scan fast. Nothing is changed on your account during the scan.",
       scanBtn: "Scan now",
       scanning: "Scanning",
@@ -152,11 +185,8 @@
       noFollowerHistory: "The earlier snapshot has no follower list, so follower changes could not be computed. Snapshots from now on will include it.",
       colDate: "Date",
       historyNote: "{count} snapshots found. Every saved scan is listed automatically.",
-      storedTitle: "{count} saved snapshots",
-      storedOpen: "Open",
       resizeTip: "Drag to resize, double-click to reset",
       sizeReset: "Panel size reset",
-      storedLine: "Latest: {date} — {followers} followers, {following} following",
       storedViewNote: "These numbers come from the saved snapshot of {date}, not a live scan. Scan again for current data.",
       close: "Close",
       minimize: "Minimize",
@@ -198,7 +228,38 @@
     tr: {
       title: "Maslyon",
       subtitle: "Instagram kontrol paneli",
-      welcomeTitle: "Hazır olduğunda başlat",
+      findTitle: "Bir hesabı incele",
+      findPlaceholder: "Kullanıcı adı",
+      scanShort: "Tara",
+      mineTitle: "Benim hesabım",
+      othersTitle: "Diğer hesaplar",
+      otherTag: "Diğer hesap",
+      othersEmpty: "Kullanıcı adıyla taradığın hesaplar burada listelenir. Değişimi görmek için daha sonra tekrar tara.",
+      cardCounts: "{followers} takipçi · {following} takip",
+      cardLost: "Takipten çıkan",
+      removeAccount: "Kaldır",
+      removeTitle: "{name} kaldırılsın mı?",
+      removeBody: "Bu hesap ve tüm kayıtlı taramaları bu tarayıcıdan silinir. Bu işlem geri alınamaz.",
+      backHome: "Hesaplara dön",
+      findingAccount: "Hesap aranıyor",
+      targetInvalid: "Geçerli bir kullanıcı adı yaz: yalnızca harf, rakam, nokta ve alt çizgi.",
+      targetNotFound: "{name} bulunamadı. Yazımı kontrol et; hesap kapatılmış veya seni engellemiş de olabilir.",
+      targetLimited: "Instagram bu hesabın listesinin yalnızca küçük bir kısmını gösteriyor, bu yüzden doğru analiz yapılamaz. Hiçbir şey kaydedilmedi.",
+      targetUnreadable: "Instagram bu hesap için boş liste döndürdü. Büyük ihtimalle gizli bir hesap ve sen takip etmiyorsun. Hiçbir şey kaydedilmedi.",
+      bigAccountNote: "Bu hesabın takipçisi çok, tarama uzun sürebilir. İstediğin an iptal edebilirsin.",
+      loadingFollowing_other: "Takip ettiği hesaplar yükleniyor",
+      cueNonFollowers_other: "kişi bu hesabı geri takip etmiyor",
+      cueFans_other: "takipçisini bu hesap geri takip etmiyor",
+      cueLost_other: "kişi bu hesabı takipten çıktı",
+      cueVanished_other: "hesap takip listesinden kayboldu",
+      allClear_other: "Her şey yolunda — bu hesabın takip ettiği herkes onu geri takip ediyor.",
+      foundNone_other: "Bu hesabın takip ettiği herkes onu geri takip ediyor.",
+      fansSummary_other: "Bu hesabı takip eden ama geri takip edilmeyen {count} hesap",
+      chLost_other: "Bu hesabı takipten çıkanlar",
+      chVanished_other: "Takip listesinden kaybolanlar",
+      chNewFollowing_other: "Yeni takip ettikleri",
+      followingGap_other: "Instagram bu hesabın takip listesinde {expected} hesap bildiriyor ama bunların yalnızca {got} tanesi okunabildi; bu yüzden kayıt oluşturulmadı. Birkaç dakika bekleyip tekrar tara, ayarlardan gecikmeleri artırmak yardımcı olur.",
+      snapshotEmpty_other: "Instagram bu hesabın takip listesi için hiçbir şey döndürmedi, bu yüzden kayıt oluşturulmadı. instagram.com'u yenileyip tekrar dene.",
       welcomeBody: "Sadece takip ettiklerin taranır ve Instagram'ın geri takip durumuyla hızlıca kontrol edilir. Tarama sırasında hesabında hiçbir şey değişmez.",
       scanBtn: "Taramayı başlat",
       scanning: "Taranıyor",
@@ -323,11 +384,8 @@
       noFollowerHistory: "Önceki kayıtta takipçi listesi yok, bu yüzden takipçi değişimi hesaplanamadı. Bundan sonraki kayıtlar bu bilgiyi içerecek.",
       colDate: "Tarih",
       historyNote: "{count} kayıt bulundu. Kayıtlı tüm taramalar otomatik listelenir.",
-      storedTitle: "{count} kayıtlı tarama",
-      storedOpen: "Aç",
       resizeTip: "Sürükleyerek boyutlandır, çift tıkla sıfırla",
       sizeReset: "Panel boyutu sıfırlandı",
-      storedLine: "Son kayıt: {date} — {followers} takipçi, {following} takip",
       storedViewNote: "Bu sayılar {date} tarihli kayıttan geliyor, canlı tarama değil. Güncel veri için yeniden tara.",
       close: "Kapat",
       minimize: "Küçült",
@@ -369,6 +427,7 @@
   };
 
   const SVG = {
+    back: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
     minimize: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7.25" width="10" height="1.5" rx="0.75" fill="currentColor"/></svg>',
     close: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     gear: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm6.7 2.5a6.7 6.7 0 0 0-.1-1.1l1.4-1.1-1.5-2.6-1.7.7a6.6 6.6 0 0 0-1.9-1.1L10.5 1h-3l-.4 1.8a6.6 6.6 0 0 0-1.9 1.1l-1.7-.7L1.9 5.8 3.3 6.9a6.7 6.7 0 0 0 0 2.2L1.9 10.2l1.5 2.6 1.7-.7a6.6 6.6 0 0 0 1.9 1.1L7.5 15h3l.4-1.8a6.6 6.6 0 0 0 1.9-1.1l1.7.7 1.5-2.6-1.4-1.1c.1-.4.1-.7.1-1.1z"/></svg>',
@@ -407,6 +466,11 @@
     error: "",
     accountId: "",
     username: "",
+    target: null,
+    accounts: [],
+    accountsReady: false,
+    findQuery: "",
+    opening: false,
     followers: [],
     history: [],
     analytics: null,
@@ -469,7 +533,8 @@
 
   function t(key, vars) {
     const dict = I18N[state.language] || I18N.en;
-    const template = dict[key] ?? I18N.en[key] ?? key;
+    const other = viewingOther() ? dict[key + "_other"] ?? I18N.en[key + "_other"] : undefined;
+    const template = other ?? dict[key] ?? I18N.en[key] ?? key;
     if (!vars) return template;
     return template.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
   }
@@ -505,28 +570,48 @@
   }
 
   async function resolveUsername() {
-    const fromCookie = getCookie("ds_user");
-    if (fromCookie) {
-      state.username = fromCookie;
-      return state.username;
-    }
-    if (!state.accountId) return "";
-    try {
-      const response = await fetch(`/api/v1/users/${encodeURIComponent(state.accountId)}/info/`, {
-        credentials: "include",
-        headers: IG_HEADERS
-      });
-      if (response.ok) {
-        const json = await response.json();
-        const name = json && json.user && json.user.username ? String(json.user.username) : "";
-        if (name) {
-          state.username = name;
-          return name;
-        }
-      }
-    } catch {}
-    state.username = state.accountId;
+    state.username = usernameFromPage() || getCookie("ds_user") || storedUsername() || state.accountId;
     return state.username;
+  }
+
+  function usernameFromPage() {
+    if (!/^\d+$/.test(state.accountId)) return "";
+    const pattern = new RegExp('"username":"([A-Za-z0-9._]{1,30})"[^{}]{0,400}?"id":"' + state.accountId + '"');
+    const match = document.documentElement.innerHTML.match(pattern);
+    return match ? match[1] : "";
+  }
+
+  function storedUsername() {
+    const own = ownAccount();
+    return own && own.username ? own.username : "";
+  }
+
+  function ownAccount() {
+    return state.accounts.find((account) => account.accountId === state.accountId) || null;
+  }
+
+  function otherAccounts() {
+    return state.accounts.filter((account) => account.accountId !== state.accountId && account.trackedBy.includes(state.accountId));
+  }
+
+  function viewingOther() {
+    return Boolean(state.target && state.target.accountId && state.target.accountId !== state.accountId);
+  }
+
+  function subjectId() {
+    return state.target && state.target.accountId ? state.target.accountId : state.accountId;
+  }
+
+  function subjectName() {
+    const name = state.target ? state.target.username : state.username;
+    return name && name !== state.accountId ? "@" + name : t("mineTitle");
+  }
+
+  function selectSubject(target) {
+    state.target = target;
+    state.history = [];
+    state.selected.clear();
+    state.search = "";
   }
 
   function cleanupExisting() {
@@ -565,7 +650,7 @@
       await loadSettings();
       readAccount();
       mount();
-      bootHistory();
+      bootHome();
     } finally {
       opening = false;
     }
@@ -803,7 +888,7 @@
   function pillLabel() {
     if (state.mode === "scanning") return t("pillScanning", { current: state.progress.current, total: state.progress.total || "?" });
     if (state.mode === "unfollowing") return t("pillUnfollowing", { current: state.progress.current, total: state.progress.total });
-    if (state.mode === "results" && state.users.length) return t("pillResults", { count: state.users.filter((u) => !u.follows_viewer && !state.hidden.has(u.id)).length });
+    if (state.mode === "results" && state.users.length) return t("pillResults", { count: visibleNonFollowers().length });
     return t("pillIdle");
   }
 
@@ -833,12 +918,57 @@
     else stopCountdown();
   }
 
-  async function bootHistory() {
-    let history = [];
-    try { history = await readHistory(); } catch { history = []; }
-    if (!history.length) return;
-    state.history = history;
+  async function loadAccounts() {
+    try {
+      const rows = await sendMessage("accounts.list");
+      state.accounts = (Array.isArray(rows) ? rows : []).map((row) => ({ ...row, trackedBy: Array.isArray(row.trackedBy) ? row.trackedBy : [] }));
+    } catch {
+      state.accounts = [];
+    }
+    state.accountsReady = true;
+  }
+
+  async function bootHome() {
+    await loadAccounts();
+    await ensureUsername();
     if (state.mode === "idle") renderBody();
+  }
+
+  async function goHome() {
+    if (state.mode === "scanning" && !state.scanCancelled) return;
+    if (state.mode === "unfollowing") return;
+    document.querySelector(`#${APP_ID} .iu-toast`)?.remove();
+    selectSubject(null);
+    state.mode = "idle";
+    state.users = [];
+    state.followers = [];
+    state.analytics = null;
+    state.snapshotInfo = {};
+    state.scanCancelled = false;
+    renderBody();
+    await loadAccounts();
+    if (state.mode === "idle") renderBody();
+  }
+
+  async function openAccount(accountId) {
+    if (state.mode !== "idle" || state.opening) return;
+    const account = state.accounts.find((item) => item.accountId === accountId);
+    if (!account) return;
+    state.opening = true;
+    state.error = "";
+    selectSubject(accountId === state.accountId ? null : { accountId, username: account.username });
+    try {
+      state.history = await readHistory();
+      if (state.mode !== "idle") return;
+      if (state.history.length) openStoredAnalysis();
+      else { selectSubject(null); renderBody(); }
+    } catch (error) {
+      selectSubject(null);
+      state.error = errorMessage(error);
+      renderBody();
+    } finally {
+      state.opening = false;
+    }
   }
 
   function openStoredAnalysis() {
@@ -857,51 +987,173 @@
     renderBody();
   }
 
-  function renderStoredCard() {
-    if (!state.history.length) return "";
-    const last = state.history[state.history.length - 1];
-    const line = t("storedLine", {
-      date: last.date,
-      followers: last.followersCount === null ? "—" : formatNum(last.followersCount),
-      following: formatNum(last.followingCount)
-    });
-    const timeline = state.history.map((h) => ({ date: h.date, following: h.followingCount, followers: h.followersCount }));
+  function daysAgo(date) {
+    const then = Date.parse(date + "T00:00:00");
+    const now = Date.parse(todayStr() + "T00:00:00");
+    if (Number.isNaN(then)) return date;
+    const days = Math.round((then - now) / 86400000);
+    if (days < -30) return date;
+    return new Intl.RelativeTimeFormat(globalThis.MaslyonConfig.localeFor(state.language), { numeric: "auto" }).format(days, "day");
+  }
+
+  function accountLines(account) {
+    const counts = t("cardCounts", { followers: formatNum(account.followersCount), following: formatNum(account.followingCount) });
+    const change = (value, sign, tone, label) => value
+      ? `<span class="iu-acct-change iu-acct-change--${tone}" title="${escapeAttr(t(label))}">${sign}${formatNum(value)}</span>`
+      : "";
     return `
-      <div class="iu-stored">
-        <div class="iu-stored-head">
-          <strong>${escapeHTML(t("storedTitle", { count: state.history.length }))}</strong>
-          <button type="button" class="iu-btn iu-btn--small" data-action="open-stored">${escapeHTML(t("storedOpen"))}</button>
-        </div>
-        <div class="iu-stored-line">${escapeHTML(line)}</div>
-        ${timeline.length >= 2 ? renderChart(timeline) : ""}
+      <span class="iu-acct-sub">${escapeHTML(counts)}</span>
+      <span class="iu-acct-sub">${escapeHTML(daysAgo(account.lastScan))}${change(account.newFollowers, "+", "up", "chGained")}${change(account.lostFollowers, "−", "down", "cardLost")}</span>`;
+  }
+
+  function renderAccountCard(account, own) {
+    const id = escapeAttr(account.accountId);
+    const known = account.username && account.username !== account.accountId;
+    const label = known ? "@" + account.username : t("mineTitle");
+    const remove = own ? "" : `<button type="button" class="iu-icon-btn" data-remove-account="${id}" title="${escapeAttr(t("removeAccount"))}" aria-label="${escapeAttr(t("removeAccount"))}: ${escapeAttr(label)}">${SVG.close}</button>`;
+    return `
+      <div class="iu-acct">
+        <button type="button" class="iu-acct-main" data-open-account="${id}">
+          ${avatarHTML({ username: known ? account.username : "" })}
+          <span class="iu-acct-text"><strong>${escapeHTML(label)}</strong>${accountLines(account)}</span>
+        </button>
+        <button type="button" class="iu-btn iu-btn--small" data-scan-account="${id}" aria-label="${escapeAttr(t("scanShort"))}: ${escapeAttr(label)}">${escapeHTML(t("scanShort"))}</button>
+        ${remove}
       </div>`;
   }
 
+  function renderOwnSection() {
+    const own = ownAccount();
+    if (own) return renderAccountCard({ ...own, username: state.username || own.username }, true);
+    return `
+      <div class="iu-first">
+        <strong>${escapeHTML(subjectName())}</strong>
+        <p>${escapeHTML(t("welcomeBody"))}</p>
+        <button type="button" class="iu-btn iu-btn--primary" data-action="scan">${escapeHTML(t("scanBtn"))}</button>
+      </div>`;
+  }
+
+  function renderOtherSection() {
+    const others = otherAccounts();
+    if (!others.length) return `<p class="iu-home-empty">${escapeHTML(t("othersEmpty"))}</p>`;
+    return others.map((account) => renderAccountCard(account, false)).join("");
+  }
+
   function renderIdleView() {
-    if (state.error) {
+    if (!state.accountId) {
       return `
         <div class="iu-welcome">
           <div class="iu-welcome-icon iu-welcome-icon--error">${SVG.alert}</div>
           <h2>${escapeHTML(t("scanFailed"))}</h2>
-          <p>${escapeHTML(state.error)}</p>
-          <button type="button" class="iu-btn iu-btn--primary" data-action="scan">${escapeHTML(t("retry"))}</button>
+          <p>${escapeHTML(state.error || t("cookieMissing"))}</p>
+          <button type="button" class="iu-btn iu-btn--primary" data-action="retry">${escapeHTML(t("retry"))}</button>
         </div>
       `;
     }
     return `
-      <div class="iu-welcome">
-        <div class="iu-welcome-icon">${SVG.sparkle}</div>
-        <h2>${escapeHTML(t("welcomeTitle"))}</h2>
-        <p>${escapeHTML(t("welcomeBody"))}</p>
-        <button type="button" class="iu-btn iu-btn--primary iu-btn--lg" data-action="scan">${escapeHTML(t("scanBtn"))}</button>
-        ${renderStoredCard()}
+      <div class="iu-scroll iu-home">
+        <form class="iu-find" data-find novalidate>
+          <label class="iu-home-title" for="iu-find-input">${escapeHTML(t("findTitle"))}</label>
+          <div class="iu-find-row">
+            <input id="iu-find-input" class="iu-search" type="text" data-find-input placeholder="${escapeAttr(t("findPlaceholder"))}" value="${escapeAttr(state.findQuery)}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120">
+            <button type="submit" class="iu-btn iu-btn--primary">${escapeHTML(t("scanShort"))}</button>
+          </div>
+          <div role="alert">${state.error ? note(state.error, "err") : ""}</div>
+        </form>
+        ${state.accountsReady ? `
+        <section class="iu-home-group">
+          <h2 class="iu-home-title">${escapeHTML(t("mineTitle"))}</h2>
+          ${renderOwnSection()}
+        </section>
+        <section class="iu-home-group">
+          <h2 class="iu-home-title">${escapeHTML(t("othersTitle"))}</h2>
+          ${renderOtherSection()}
+        </section>` : ""}
       </div>
     `;
   }
 
   function bindIdle(body) {
-    body.querySelector("[data-action='scan']")?.addEventListener("click", startScan);
-    body.querySelector("[data-action='open-stored']")?.addEventListener("click", openStoredAnalysis);
+    body.querySelector("[data-action='retry']")?.addEventListener("click", () => {
+      readAccount();
+      usernamePromise = null;
+      renderBody();
+      if (state.accountId) bootHome();
+    });
+    body.querySelector("[data-action='scan']")?.addEventListener("click", scanOwn);
+    const input = body.querySelector("[data-find-input]");
+    input?.addEventListener("input", () => { state.findQuery = input.value; });
+    body.querySelector("[data-find]")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      scanTyped();
+    });
+    body.querySelectorAll("[data-open-account]").forEach((el) => {
+      el.addEventListener("click", () => openAccount(el.getAttribute("data-open-account")));
+    });
+    body.querySelectorAll("[data-scan-account]").forEach((el) => {
+      el.addEventListener("click", () => scanStored(el.getAttribute("data-scan-account")));
+    });
+    body.querySelectorAll("[data-remove-account]").forEach((el) => {
+      el.addEventListener("click", () => confirmRemoveAccount(el.getAttribute("data-remove-account")));
+    });
+  }
+
+  function parseUsername(value) {
+    let text = String(value || "").trim();
+    const link = text.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([^/?#]+)/i);
+    if (link) text = link[1];
+    text = text.replace(/^@/, "").toLowerCase();
+    return USERNAME_PATTERN.test(text) ? text : "";
+  }
+
+  function scanOwn() {
+    if (state.mode !== "idle" || state.opening) return;
+    selectSubject(null);
+    startScan();
+  }
+
+  function scanStored(accountId) {
+    if (state.mode !== "idle" || state.opening) return;
+    if (accountId === state.accountId) { scanOwn(); return; }
+    const account = state.accounts.find((item) => item.accountId === accountId);
+    if (!account) return;
+    selectSubject({ accountId, username: account.username });
+    startScan();
+  }
+
+  function scanTyped() {
+    if (state.mode !== "idle" || state.opening) return;
+    const username = parseUsername(state.findQuery);
+    if (!username) {
+      state.error = t("targetInvalid");
+      renderBody();
+      document.querySelector(`#${APP_ID} [data-find-input]`)?.focus();
+      return;
+    }
+    if (username === String(state.username).toLowerCase()) { scanOwn(); return; }
+    selectSubject({ accountId: "", username });
+    startScan();
+  }
+
+  function confirmRemoveAccount(accountId) {
+    const account = state.accounts.find((item) => item.accountId === accountId);
+    if (!account || state.mode !== "idle") return;
+    showDialog({
+      title: t("removeTitle", { name: "@" + (account.username || accountId) }),
+      body: t("removeBody"),
+      confirmLabel: t("removeAccount"),
+      destructive: true,
+      onConfirm: async () => {
+        try {
+          await sendMessage("account.untrack", { accountId, viewerId: state.accountId });
+          state.error = "";
+        } catch (error) {
+          state.error = errorMessage(error);
+        }
+        await loadAccounts();
+        if (state.mode === "idle") renderBody();
+      }
+    });
   }
 
   function renderScanView() {
@@ -911,6 +1163,7 @@
     return `
       <div class="iu-progress">
         <div class="iu-progress-head">
+          <span class="iu-progress-who">${escapeHTML(subjectName())}</span>
           <h2 data-progress-label>${escapeHTML(state.scanPaused ? t("paused") : t(label))}</h2>
           <p data-progress-note>${escapeHTML(note)}</p>
         </div>
@@ -961,7 +1214,8 @@
   }
 
   function visibleNonFollowers() {
-    return analytics().nonFollowers.filter((u) => !state.hidden.has(u.id));
+    const list = analytics().nonFollowers;
+    return viewingOther() ? list : list.filter((u) => !state.hidden.has(u.id));
   }
 
   function changeTotal(c) {
@@ -993,7 +1247,19 @@
     else if (state.resultTab === "changes") content = renderChanges();
     else if (state.resultTab === "history") content = renderHistory();
     else content = renderNonFollowersContent();
-    return `<div class="iu-results"><div class="iu-tabs">${tabs}</div>${content}</div>`;
+    return `<div class="iu-results">${renderSubjectBar()}<div class="iu-tabs">${tabs}</div>${content}</div>`;
+  }
+
+  function renderSubjectBar() {
+    return `
+      <div class="iu-subject">
+        <button type="button" class="iu-icon-btn" data-action="home" title="${escapeAttr(t("backHome"))}" aria-label="${escapeAttr(t("backHome"))}">${SVG.back}</button>
+        <div class="iu-subject-text">
+          <strong>${escapeHTML(subjectName())}</strong>
+          <span>${escapeHTML(t(viewingOther() ? "otherTag" : "mineTitle"))}</span>
+        </div>
+        <button type="button" class="iu-btn iu-btn--small" data-action="scan">${escapeHTML(t("rescanBtn"))}</button>
+      </div>`;
   }
 
   function updateTabOverflow(root) {
@@ -1004,10 +1270,6 @@
 
   function saveWasBlocked(info) {
     return Boolean(info && (info.partial || info.gap || info.skippedSave));
-  }
-
-  function rescanButton() {
-    return `<div class="iu-note-action"><button type="button" class="iu-btn iu-btn--primary" data-action="scan">${escapeHTML(t("rescanBtn"))}</button></div>`;
   }
 
   function note(text, tone) {
@@ -1072,7 +1334,6 @@
     else if (info.error) notes.push(note(t("snapshotSaveError", { msg: info.error }), "err"));
     if (c) notes.push(note(t("comparedWith", { date: c.date }), "muted"));
     else if (a.timeline.length <= 1 && !saveWasBlocked(info)) notes.push(note(t("firstRunNote"), "muted"));
-    if (saveWasBlocked(info)) notes.push(rescanButton());
 
     const cuesHTML = cues
       ? `<div class="iu-cues">${cues}</div>`
@@ -1134,6 +1395,7 @@
     const display = getDisplayUsers();
     const total = visibleNonFollowers().length;
     const summary = total === 0 ? t("foundNone") : total === 1 ? t("foundOne") : t("foundCount", { count: total });
+    const other = viewingOther();
     const allSelected = display.length > 0 && display.every((u) => state.selected.has(u.id));
     return `
       <div class="iu-results-summary">${escapeHTML(summary)}</div>
@@ -1144,9 +1406,25 @@
         ${filterChip("verified", t("filterVerified"))}
         ${filterChip("private", t("filterPrivate"))}
         ${filterChip("noAvatar", t("filterNoAvatar"))}
-        ${filterChip("showHidden", t("filterShowHidden"), state.hidden.size > 0 || state.filters.showHidden)}
+        ${filterChip("showHidden", t("filterShowHidden"), !other && (state.hidden.size > 0 || state.filters.showHidden))}
       </div>
       ${vlistHTML("nonfollowers", display, t("noMatches"))}
+      ${other ? listActions("nonfollowers", display.length) : ownActions(display, allSelected)}`;
+  }
+
+  function listActions(key, count) {
+    return `
+      <div class="iu-actionbar">
+        <div class="iu-actionbar-left"><span class="iu-muted" data-list-count>${escapeHTML(t("listCount", { count }))}</span></div>
+        <div class="iu-actionbar-right">
+          <button type="button" class="iu-btn iu-btn--small" data-copy-list="${key}" ${count ? "" : "disabled"}>${escapeHTML(t("copyAll"))}</button>
+          <button type="button" class="iu-btn iu-btn--small" data-csv="${key}" ${count ? "" : "disabled"}>${escapeHTML(t("csv"))}</button>
+        </div>
+      </div>`;
+  }
+
+  function ownActions(display, allSelected) {
+    return `
       <div class="iu-actionbar">
         <div class="iu-actionbar-left">
           <button type="button" class="iu-btn iu-btn--small" data-action="select-all" ${display.length ? "" : "disabled"}>${escapeHTML(allSelected ? t("selectNone") : t("selectAll"))}</button>
@@ -1172,13 +1450,7 @@
         <input class="iu-search" type="search" data-search placeholder="${escapeAttr(t("search"))}" value="${escapeAttr(state.search)}" autocomplete="off" spellcheck="false">
       </div>
       ${vlistHTML("fans", list, t("noMatches"))}
-      <div class="iu-actionbar">
-        <div class="iu-actionbar-left"><span class="iu-muted">${escapeHTML(t("listCount", { count: list.length }))}</span></div>
-        <div class="iu-actionbar-right">
-          <button type="button" class="iu-btn iu-btn--small" data-copy-list="fans" ${list.length ? "" : "disabled"}>${escapeHTML(t("copyAll"))}</button>
-          <button type="button" class="iu-btn iu-btn--small" data-csv="fans" ${list.length ? "" : "disabled"}>${escapeHTML(t("csv"))}</button>
-        </div>
-      </div>`;
+      ${listActions("fans", list.length)}`;
   }
 
   function renderChanges() {
@@ -1296,7 +1568,7 @@
   }
 
   function vlistHTML(key, items, emptyMsg) {
-    vlists.set(key, { items, rowFn: key === "nonfollowers" ? renderUserRow : renderPlainRow, start: -1, end: -1, el: null });
+    vlists.set(key, { items, rowFn: key === "nonfollowers" && !viewingOther() ? renderUserRow : renderPlainRow, start: -1, end: -1, el: null });
     if (!items.length) return `<div class="iu-list iu-list--empty"><div class="iu-list-empty">${escapeHTML(emptyMsg)}</div></div>`;
     return `<div class="iu-list" data-vlist="${escapeAttr(key)}"><div class="iu-vpad" style="height:${items.length * ROW_H}px"><div class="iu-vwin" data-vwin></div></div></div>`;
   }
@@ -1350,7 +1622,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `maslyon_${key}_${todayStr()}.csv`;
+    a.download = `maslyon_${viewingOther() ? state.target.username + "_" : ""}${key}_${todayStr()}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
     toast(t("csvSaved", { count: rows.length }));
@@ -1380,7 +1652,8 @@
   }
 
   function bindResults(body) {
-    body.querySelector("[data-action='scan']")?.addEventListener("click", startScan);
+    body.querySelector("[data-action='home']")?.addEventListener("click", goHome);
+    body.querySelector("[data-action='scan']")?.addEventListener("click", () => startScan());
     body.querySelectorAll("[data-tab]").forEach((el) => {
       el.addEventListener("click", () => {
         state.resultTab = el.getAttribute("data-tab");
@@ -1579,16 +1852,28 @@
     state.progress = { current: 0, total: 0, label: "loadingFollowing", note: "" };
     renderBody();
     try {
-      const viewerId = state.accountId || getCookie("ds_user_id");
-      if (!viewerId) throw new Error(t("cookieMissing"));
-      state.accountId = viewerId;
-      ensureUsername();
+      if (!state.accountId) throw new Error(t("cookieMissing"));
+      await ensureUsername();
+      if (state.target && !state.target.accountId) {
+        const username = state.target.username;
+        state.progress.label = "findingAccount";
+        updateProgressDOM();
+        const accountId = await resolveProfileId(username);
+        if (state.scanCancelled) return goHome();
+        state.target = accountId === state.accountId ? null : { accountId, username };
+        state.progress.label = "loadingFollowing";
+        updateProgressDOM();
+      }
+      if (viewingOther()) {
+        await checkReadable(subjectId());
+        if (state.scanCancelled) return goHome();
+      }
       const onPage = (results, totalGuess) => {
         state.progress = { current: results.length, total: totalGuess || 0, label: "loadingFollowing", note: "" };
         updateProgressDOM();
       };
-      const { following, followers } = await fetchGraph(viewerId, onPage);
-      if (state.scanCancelled) return resetToIdle();
+      const { following, followers } = await fetchGraph(subjectId(), onPage);
+      if (state.scanCancelled) return goHome();
       state.users = following;
       state.followers = followers || [];
       state.followingCount = following.length;
@@ -1597,20 +1882,46 @@
       await processSnapshot(following, followers);
 
       state.mode = "results";
+      state.findQuery = "";
       const nonFollowers = visibleNonFollowers().length;
       toast(t("scanCompletedToast", { count: nonFollowers }));
       renderBody();
       checkGoneAccounts();
     } catch (error) {
+      if (state.scanCancelled) return goHome();
       state.error = error?.message || String(error) || t("scanFailed");
       state.mode = "idle";
-      renderBody();
+      goHome();
     }
   }
 
+  async function resolveProfileId(username) {
+    const response = await fetch(`/${encodeURIComponent(username)}/`, { credentials: "include" });
+    if (response.status === 429) throw new Error(t("tooManyRequests"));
+    if (response.status === 404) throw new Error(t("targetNotFound", { name: "@" + username }));
+    if (!response.ok) throw new Error(t("requestFailed", { status: response.status }));
+    if (new URL(response.url || location.href, location.href).pathname.startsWith("/accounts/")) throw new Error(t("cookieMissing"));
+    const html = await response.text();
+    const match = html.match(/"profile_id":"(\d+)"/) || html.match(/profilePage_(\d+)/);
+    if (!match) throw new Error(t("targetNotFound", { name: "@" + username }));
+    return match[1];
+  }
+
+  async function checkReadable(accountId) {
+    const json = await igFetch(`/api/v1/friendships/${accountId}/followers/?count=12`);
+    if (listIsLimited(json, "followers")) throw new Error(t("targetLimited"));
+    if (!Array.isArray(json?.users) || !json.users.length) throw new Error(t("targetUnreadable"));
+    await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
+  }
+
+  function listIsLimited(json, kind) {
+    const field = kind === "followers" ? "should_limit_list_of_followers" : "should_limit_list_of_followings";
+    return json?.[field] === true;
+  }
+
   async function readHistory() {
-    if (!state.accountId) return [];
-    const rows = await sendMessage("history.full", { accountId: state.accountId });
+    if (!subjectId()) return [];
+    const rows = await sendMessage("history.full", { accountId: subjectId() });
     return Array.isArray(rows) ? rows : [];
   }
 
@@ -1639,12 +1950,13 @@
       return;
     }
 
-    const username = await ensureUsername();
+    const username = state.target ? state.target.username : await ensureUsername();
     let result = null;
     try {
       result = await sendMessage("snapshot.save", {
-        accountId: state.accountId,
-        username: username || state.accountId,
+        accountId: subjectId(),
+        viewerId: state.accountId,
+        username: username || subjectId(),
         following,
         followers: followers || null
       });
@@ -1669,7 +1981,7 @@
 
   async function checkGoneAccounts() {
     const c = state.analytics && state.analytics.changes;
-    if (!c) return;
+    if (!c || viewingOther()) return;
     const candidates = [...(c.lostFollowers || []), ...(c.vanished || [])]
       .filter((u, i, all) => all.findIndex((x) => x.id === u.id) === i && !goneAccounts.has(u.id))
       .slice(0, 40);
@@ -1679,32 +1991,29 @@
       try {
         const response = await fetch(`/api/v1/users/${encodeURIComponent(user.id)}/info/`, { credentials: "include", headers: IG_HEADERS });
         if (response.status === 404) { goneAccounts.add(user.id); found = true; }
+        if (response.status === 429) break;
       } catch {}
       await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
     }
     if (found && state.mode === "results" && state.resultTab === "changes") renderBody();
   }
 
-  function resetToIdle() {
-    state.mode = "idle";
-    state.users = [];
-    state.scanCancelled = false;
-    state.error = "";
-    renderBody();
-  }
-
-  async function fetchGraph(viewerId, onPage) {
+  async function fetchGraph(accountId, onPage) {
     state.listGap = null;
     let following = [];
     let fetchError = null;
     try {
-      following = await fetchFriendshipList(viewerId, "following", onPage);
+      following = await fetchFriendshipList(accountId, "following", onPage);
     } catch (error) {
       fetchError = error;
     }
     if (state.scanCancelled) return { following, followers: null };
+    if (viewingOther()) {
+      if (fetchError) throw fetchError;
+      if (!following.length) throw new Error(t("targetUnreadable"));
+    }
     if (!following.length) {
-      try { following = await fetchFollowingLegacy(viewerId, onPage); } catch (error) { fetchError = fetchError || error; }
+      try { following = await fetchFollowingLegacy(accountId, onPage); } catch (error) { fetchError = fetchError || error; }
     }
     if (!following.length) throw fetchError || new Error(t("emptyFollowing"));
     if (state.scanCancelled) return { following, followers: null };
@@ -1713,11 +2022,16 @@
     updateProgressDOM();
     let followers = [];
     try {
-      followers = await fetchFriendshipList(viewerId, "followers", (list, total) => {
-        state.progress = { current: list.length, total: total || 0, label: "loadingFollowers", note: "" };
+      followers = await fetchFriendshipList(accountId, "followers", (list, total) => {
+        const long = viewingOther() && list.length >= BIG_ACCOUNT ? t("bigAccountNote") : "";
+        state.progress = { current: list.length, total: total || 0, label: "loadingFollowers", note: long };
         updateProgressDOM();
       });
-    } catch { followers = []; }
+    } catch (error) {
+      if (viewingOther()) throw error;
+      followers = [];
+    }
+    if (!followers.length && viewingOther()) throw new Error(t("targetUnreadable"));
     if (!followers.length) return { following, followers: null };
     const followerIds = new Set(followers.map((u) => u.id));
     return {
@@ -1726,12 +2040,12 @@
     };
   }
 
-  async function fetchFriendshipList(viewerId, kind, onPage) {
+  async function fetchFriendshipList(accountId, kind, onPage) {
     const found = new Map();
     let total = 0;
     let pass = 0;
     while (pass < MAX_PASSES) {
-      const outcome = await friendshipPass(viewerId, kind, found, (list) => onPage(list, total));
+      const outcome = await friendshipPass(accountId, kind, found, (list) => onPage(list, total));
       pass += 1;
       if (state.scanCancelled) return [...found.values()];
       if (outcome.truncated) { state.scanTruncated = true; return [...found.values()]; }
@@ -1744,7 +2058,7 @@
     return [...found.values()];
   }
 
-  async function friendshipPass(viewerId, kind, found, onPage) {
+  async function friendshipPass(accountId, kind, found, onPage) {
     const asked = new Set();
     let size = PAGE_SIZE;
     let cursor = "";
@@ -1757,12 +2071,13 @@
       if (cursor) params.set("max_id", cursor);
       let json;
       try {
-        json = await igFetch(`/api/v1/friendships/${viewerId}/${kind}/?${params.toString()}`);
+        json = await igFetch(`/api/v1/friendships/${accountId}/${kind}/?${params.toString()}`);
       } catch (error) {
         if (error?.status === 400 && size > SAFE_PAGE_SIZE) { size = SAFE_PAGE_SIZE; continue; }
         if (found.size) return { rows, pages, truncated: true };
         throw error;
       }
+      if (viewingOther() && listIsLimited(json, kind)) throw new Error(t("targetLimited"));
       const users = Array.isArray(json?.users)
         ? json.users.map(normalizeUser).filter((u) => u.id && u.username)
         : [];
@@ -1847,7 +2162,7 @@
   }
 
   function confirmUnfollow() {
-    if (state.mode !== "results") return;
+    if (state.mode !== "results" || viewingOther()) return;
     const selected = state.users.filter((u) => state.selected.has(u.id));
     if (!selected.length) return;
     const limit = Math.max(1, Number(state.timings.unfollowMaxPerRun) || 100);
@@ -1866,7 +2181,7 @@
   async function startUnfollow(confirmed) {
     const targets = Array.isArray(confirmed) ? confirmed : [];
     if (!targets.length) return;
-    if (state.mode !== "results") return;
+    if (state.mode !== "results" || viewingOther()) return;
     const csrf = getCookie("csrftoken");
     if (!csrf) { toast(t("csrfMissing")); return; }
     state.mode = "unfollowing";
@@ -1969,6 +2284,7 @@
   }
 
   async function unfollowUser(id, csrf) {
+    if (viewingOther()) return { ok: false, reason: "network", stop: true };
     let tokens = pageTokens(false);
     if (!tokens.dtsg) tokens = pageTokens(true);
     if (!tokens.dtsg) return { ok: false, reason: "token_missing" };
@@ -2181,7 +2497,7 @@
     const query = state.search.trim().toLowerCase();
     const f = state.filters;
     return analytics().nonFollowers.filter((u) => {
-      if (f.showHidden ? !state.hidden.has(u.id) : state.hidden.has(u.id)) return false;
+      if (!viewingOther() && (f.showHidden ? !state.hidden.has(u.id) : state.hidden.has(u.id))) return false;
       if (!f.verified && u.is_verified) return false;
       if (!f.private && u.is_private) return false;
       if (!f.noAvatar && isDefaultAvatar(u)) return false;

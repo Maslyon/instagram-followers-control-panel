@@ -4,7 +4,7 @@
 
 [English](README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [中文](README.zh.md) · [Русский](README.ru.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-1.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-2.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
 
 </div>
 
@@ -18,6 +18,7 @@
 
 - **Geri takip etmeyenler**: takip ettiğiniz ama sizi takip etmeyen hesaplar; arama, filtre ve tek tıkla kopyalama ile
 - **Kim takipten çıktı**: her taramayı bir öncekiyle karşılaştırır; kaybedilen takipçileri, yeni takipçileri ve kaybolan hesapları listeler
+- **Diğer hesaplar**: kullanıcı adı yazarak başka bir hesabı analiz edin, taramalarını ayrı kaydedin ve bir sonraki taramada değişimi görün
 - **Güvenli takibi bırakma**: hesapları tek tek, rastgele aralıklarla bırakır; Instagram engel koyarsa kendiliğinden durur
 - **Tasarımdan gizli**: her şey tarayıcınızda kalır; sunucu, izleme ve reklam yok
 - **7 dil**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
@@ -193,7 +194,7 @@ Instagram o profili artık döndürmüyor. Hesap devre dışı bırakılmış, s
 <details>
 <summary><b>Gizli hesaplarla çalışır mı?</b></summary>
 
-Evet. Takip ettiğiniz gizli hesaplar Gizli etiketiyle görünür.
+Evet. Takip ettiğiniz gizli hesaplar Gizli etiketiyle görünür. Gizli bir hesabın kendisini taramak için onu takip ediyor olmanız gerekir; aksi halde Instagram boş liste döndürür ve hiçbir şey kaydedilmez. Çok büyük hesaplar da taranamaz, çünkü Instagram listelerinin yalnızca küçük bir kısmını gösterir.
 
 </details>
 
@@ -259,7 +260,7 @@ Katkılar memnuniyetle karşılanır: hata bildirimleri, fikirler, çeviriler ve
 
 ## Sorumluluk reddi
 
-Bu proje Instagram veya Meta ile bağlantılı değildir. Kendi hesabınızın verilerini kendi tarayıcınızda görüntülemeniz için yazılmıştır. Kullanım sorumluluğu size aittir ve Instagram'ın koşullarına uymalısınız.
+Bu proje Instagram veya Meta ile bağlantılı değildir. Kendi hesabınızı ve Instagram'ın size zaten gösterdiği takipçi listelerini kendi tarayıcınızda görüntülemeniz için yazılmıştır. Başkalarının gizliliğine saygı gösterin. Kullanım sorumluluğu size aittir ve Instagram'ın koşullarına uymalısınız.
 
 ---
 

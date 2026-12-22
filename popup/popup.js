@@ -174,12 +174,13 @@
   }
 
   async function pickAccount(accounts) {
+    const own = accounts.filter((account) => account.self !== false);
     const current = await activeAccountId();
     if (current) {
-      const match = accounts.find((account) => String(account.accountId) === current);
+      const match = own.find((account) => String(account.accountId) === current);
       if (match) return match;
     }
-    return mostRecent(accounts);
+    return mostRecent(own);
   }
 
   function renderSummary(account, summary) {

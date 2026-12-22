@@ -4,7 +4,7 @@
 
 **English** · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [中文](README.zh.md) · [Русский](README.ru.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-1.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-2.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
 
 </div>
 
@@ -18,6 +18,7 @@ Free, open source Chrome extension to see **who doesn't follow you back on Insta
 
 - **Not following back**: accounts you follow that do not follow you back, with search, filters and one-click copy
 - **Who unfollowed you**: compares each scan with the previous one and lists lost followers, new followers and vanished accounts
+- **Other accounts**: type a username to analyse another account, save its scans separately and see what changed next time
 - **Safe unfollow**: removes accounts one by one with random pauses and stops on its own if Instagram pushes back
 - **Private by design**: everything stays in your browser, no server, no tracking, no ads
 - **7 languages**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
@@ -193,7 +194,7 @@ Instagram no longer returns that profile. The account may be deactivated, delete
 <details>
 <summary><b>Does it work with private accounts?</b></summary>
 
-Yes. Private accounts you follow appear with a Private tag.
+Yes. Private accounts you follow appear with a Private tag. To scan a private account itself you must follow it; otherwise Instagram returns an empty list and nothing is saved. Very large accounts cannot be scanned either, because Instagram only shows a small part of their list.
 
 </details>
 
@@ -259,7 +260,7 @@ Released under the [MIT License](LICENSE). Copyright (c) 2026 Ibrahim Gökberk D
 
 ## Disclaimer
 
-This project is not affiliated with Instagram or Meta. It is meant for viewing your own account's data in your own browser. You use it at your own responsibility and must follow Instagram's terms.
+This project is not affiliated with Instagram or Meta. It is meant for viewing, in your own browser, your own account and follower lists that Instagram already shows you. Respect other people's privacy. You use it at your own responsibility and must follow Instagram's terms.
 
 ---
 

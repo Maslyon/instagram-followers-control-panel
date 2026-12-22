@@ -4,7 +4,7 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [中文](README.zh.md) · [Русский](README.ru.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-1.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-e1306c) ![Version](https://img.shields.io/badge/version-2.0.0-8a3ab9) ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-f9a03f) ![Languages](https://img.shields.io/badge/languages-7-1f883d) ![No tracking](https://img.shields.io/badge/tracking-none-555)
 
 </div>
 
@@ -18,6 +18,7 @@ Extensión de Chrome gratuita y de código abierto para ver **quién no te sigue
 
 - **Sin respuesta**: cuentas que sigues y que no te siguen, con búsqueda, filtros y copia en un clic
 - **Quién te dejó de seguir**: compara cada análisis con el anterior y lista seguidores perdidos, seguidores nuevos y cuentas desaparecidas
+- **Otras cuentas**: escribe un nombre de usuario para analizar otra cuenta, guardar sus análisis por separado y ver qué cambió la próxima vez
 - **Dejar de seguir con seguridad**: lo hace cuenta por cuenta con pausas aleatorias y se detiene solo si Instagram pone freno
 - **Privado por diseño**: todo se queda en tu navegador, sin servidor, sin rastreo, sin anuncios
 - **7 idiomas**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
@@ -193,7 +194,7 @@ Instagram ya no devuelve ese perfil. La cuenta puede estar desactivada, eliminad
 <details>
 <summary><b>¿Funciona con cuentas privadas?</b></summary>
 
-Sí. Las cuentas privadas que sigues aparecen con la etiqueta Privada.
+Sí. Las cuentas privadas que sigues aparecen con la etiqueta Privada. Para analizar una cuenta privada en sí debes seguirla; de lo contrario Instagram devuelve una lista vacía y no se guarda nada. Las cuentas muy grandes tampoco se pueden analizar, porque Instagram solo muestra una pequeña parte de su lista.
 
 </details>
 
@@ -259,7 +260,7 @@ Publicado bajo la [licencia MIT](LICENSE). Copyright (c) 2026 Ibrahim Gökberk D
 
 ## Aviso legal
 
-Este proyecto no está afiliado a Instagram ni a Meta. Está pensado para ver los datos de tu propia cuenta en tu propio navegador. Lo usas bajo tu responsabilidad y debes cumplir las condiciones de Instagram.
+Este proyecto no está afiliado a Instagram ni a Meta. Está pensado para ver, en tu propio navegador, tu propia cuenta y las listas de seguidores que Instagram ya te muestra. Respeta la privacidad de los demás. Lo usas bajo tu responsabilidad y debes cumplir las condiciones de Instagram.
 
 ---
 
