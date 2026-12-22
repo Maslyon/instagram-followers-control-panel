@@ -24,6 +24,20 @@ Free, open source Chrome extension to see **who doesn't follow you back on Insta
 - **7 languages**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
 - **Open source (MIT)**: no build step, no minified code, read every line
 
+## What's new in 2.0
+
+- **Analyse other accounts**: type a username or paste a profile link to see who does not follow that account back, its fans and its changes
+- **Separate history for every account**: each account keeps its own scans, so the next scan shows new and lost followers
+- **New home screen**: your account and the other accounts you scanned, with their latest numbers, in one place
+- **Complete lists**: following lists with more than one page no longer miss accounts. If a list cannot be read completely, nothing is saved and the panel tells you
+- **Clear messages** for accounts that do not exist, are private or are too large to scan
+- **Safer**: unfollow is only available for your own account
+- **Export and delete all data** now cover every account
+
+**Updating from 1.x:** your saved scans are kept if you replace the files in the same folder and reload the extension. Following lists saved before 1.0.3 may be incomplete, so the first comparison can show accounts as newly followed by mistake.
+
+Full list: [CHANGELOG](CHANGELOG.md)
+
 ## Installation (step by step)
 
 The extension is installed from a folder (no Chrome Web Store account needed). It takes about one minute.
@@ -62,9 +76,15 @@ To update, download the new ZIP, replace the old folder's contents and press the
 
 ### Start a scan
 
-Press **Scan now**. Only the accounts you follow are scanned, using Instagram's own follow-back status, so it stays fast. Nothing changes on your account while it scans.
+The home screen shows your own account and the other accounts you scanned. Press **Scan now** for your first scan, or **Scan** on a card later. The following and follower lists are read and compared. Nothing changes on your account while it scans.
 
-<p align="center"><img src="docs/images/panel-welcome.png" alt="Panel welcome screen with Scan now button and saved snapshots" width="340"></p>
+<p align="center"><img src="docs/images/panel-welcome.png" alt="Home screen with a username field, your own account and other scanned accounts" width="340"></p>
+
+### Look at another account
+
+Type a username and press **Scan**. The account is added to **Other accounts**, and its scans are saved separately. Scan it again on another day to see new and lost followers. You can scan public accounts and private accounts you follow.
+
+<p align="center"><img src="docs/images/panel-account.png" alt="Overview of another account with its own counts, chart and changes" width="340"></p>
 
 ### Overview
 

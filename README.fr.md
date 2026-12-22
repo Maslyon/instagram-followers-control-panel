@@ -24,6 +24,20 @@ Extension Chrome gratuite et open source pour voir **qui ne vous suit pas en ret
 - **7 langues** : English, Türkçe, Deutsch, Français, Español, 中文, Русский
 - **Open source (MIT)** : pas de compilation, pas de code minifié, chaque ligne est lisible
 
+## Nouveautés de la version 2.0
+
+- **Analyser d'autres comptes** : saisissez un nom d'utilisateur ou collez un lien de profil pour voir qui ne suit pas ce compte en retour, ses fans et ses changements
+- **Un historique par compte** : chaque compte conserve ses propres analyses, et la suivante montre les abonnés gagnés et perdus
+- **Nouvel écran d'accueil** : votre compte et les autres comptes analysés, avec leurs derniers chiffres, au même endroit
+- **Listes complètes** : les listes d'abonnements de plus d'une page n'oublient plus de comptes. Si une liste ne peut pas être lue en entier, rien n'est enregistré et le panneau vous prévient
+- **Messages clairs** pour les comptes introuvables, privés ou trop grands pour être analysés
+- **Plus sûr** : le désabonnement n'est disponible que pour votre propre compte
+- **L'export et la suppression de toutes les données** couvrent désormais tous les comptes
+
+**Mise à jour depuis 1.x :** vos analyses enregistrées sont conservées si vous remplacez les fichiers dans le même dossier et rechargez l'extension. Les listes d'abonnements enregistrées avant la 1.0.3 peuvent être incomplètes ; la première comparaison peut donc signaler à tort de nouveaux abonnements.
+
+Liste complète : [CHANGELOG](CHANGELOG.md) (en anglais)
+
 ## Installation (pas à pas)
 
 L'extension s'installe depuis un dossier (aucun compte Chrome Web Store requis). Cela prend environ une minute.
@@ -62,9 +76,15 @@ Pour mettre à jour, téléchargez le nouveau ZIP, remplacez le contenu de l'anc
 
 ### Lancer une analyse
 
-Appuyez sur **Analyser maintenant**. Seuls les comptes que vous suivez sont analysés, grâce au statut de suivi en retour d'Instagram, ce qui reste rapide. Rien ne change sur votre compte pendant l'analyse.
+L'écran d'accueil affiche votre compte et les autres comptes analysés. Appuyez sur **Analyser maintenant** la première fois, puis sur **Analyser** sur une carte. Les listes d'abonnements et d'abonnés sont lues et comparées. Rien ne change sur votre compte pendant l'analyse.
 
-<p align="center"><img src="docs/images/panel-welcome.png" alt="Écran d'accueil du panneau avec le bouton Analyser maintenant et les relevés enregistrés" width="340"></p>
+<p align="center"><img src="docs/images/panel-welcome.png" alt="Écran d'accueil avec un champ de nom d'utilisateur, votre compte et les autres comptes analysés" width="340"></p>
+
+### Examiner un autre compte
+
+Saisissez un nom d'utilisateur et appuyez sur **Analyser**. Le compte est ajouté à **Autres comptes** et ses analyses sont enregistrées à part. Relancez l'analyse un autre jour pour voir les abonnés gagnés et perdus. Vous pouvez analyser les comptes publics et les comptes privés que vous suivez.
+
+<p align="center"><img src="docs/images/panel-account.png" alt="Aperçu d'un autre compte avec ses propres chiffres, son graphique et ses changements" width="340"></p>
 
 ### Aperçu
 

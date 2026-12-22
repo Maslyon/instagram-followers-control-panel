@@ -24,6 +24,20 @@ Extensión de Chrome gratuita y de código abierto para ver **quién no te sigue
 - **7 idiomas**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
 - **Código abierto (MIT)**: sin compilación, sin código minificado, cada línea es legible
 
+## Novedades de la versión 2.0
+
+- **Analizar otras cuentas**: escribe un nombre de usuario o pega un enlace de perfil para ver quién no sigue de vuelta a esa cuenta, sus fans y sus cambios
+- **Historial separado por cuenta**: cada cuenta conserva sus propios análisis, y el siguiente muestra los seguidores nuevos y perdidos
+- **Nueva pantalla de inicio**: tu cuenta y las demás cuentas analizadas, con sus últimas cifras, en un solo lugar
+- **Listas completas**: las listas de seguidos de más de una página ya no omiten cuentas. Si una lista no se puede leer entera, no se guarda nada y el panel te avisa
+- **Mensajes claros** para cuentas que no existen, son privadas o son demasiado grandes para analizarlas
+- **Más seguro**: dejar de seguir solo está disponible en tu propia cuenta
+- **Exportar y eliminar todos los datos** ahora abarcan todas las cuentas
+
+**Actualizar desde 1.x:** tus análisis guardados se conservan si sustituyes los archivos en la misma carpeta y recargas la extensión. Las listas de seguidos guardadas antes de la 1.0.3 pueden estar incompletas, así que la primera comparación puede mostrar por error cuentas como recién seguidas.
+
+Lista completa: [CHANGELOG](CHANGELOG.md) (en inglés)
+
 ## Instalación (paso a paso)
 
 La extensión se instala desde una carpeta (no hace falta cuenta de Chrome Web Store). Lleva aproximadamente un minuto.
@@ -62,9 +76,15 @@ Para actualizar, descarga el nuevo ZIP, sustituye el contenido de la carpeta ant
 
 ### Iniciar un análisis
 
-Pulsa **Analizar ahora**. Solo se analizan las cuentas que sigues, usando el estado de seguimiento de Instagram, por lo que es rápido. No cambia nada en tu cuenta durante el análisis.
+La pantalla de inicio muestra tu cuenta y las demás cuentas analizadas. Pulsa **Analizar ahora** la primera vez y **Analizar** en una tarjeta después. Se leen y comparan las listas de seguidos y seguidores. No cambia nada en tu cuenta durante el análisis.
 
-<p align="center"><img src="docs/images/panel-welcome.png" alt="Pantalla de bienvenida del panel con el botón Analizar ahora y capturas guardadas" width="340"></p>
+<p align="center"><img src="docs/images/panel-welcome.png" alt="Pantalla de inicio con un campo de nombre de usuario, tu cuenta y otras cuentas analizadas" width="340"></p>
+
+### Consultar otra cuenta
+
+Escribe un nombre de usuario y pulsa **Analizar**. La cuenta se añade a **Otras cuentas** y sus análisis se guardan por separado. Vuelve a analizarla otro día para ver seguidores nuevos y perdidos. Puedes analizar cuentas públicas y cuentas privadas que sigues.
+
+<p align="center"><img src="docs/images/panel-account.png" alt="Resumen de otra cuenta con sus propias cifras, gráfico y cambios" width="340"></p>
 
 ### Resumen
 

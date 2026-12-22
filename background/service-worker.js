@@ -598,7 +598,10 @@ async function handleDataImport(message) {
 
   const touched = [...new Set(records.map((record) => record.accountId))];
   for (const accountId of touched) {
-    const named = records.filter((record) => record.accountId === accountId && record.username)[0];
+    const named = records
+      .filter((record) => record.accountId === accountId && record.username && record.username !== accountId)
+      .sort(byDateAscending)
+      .pop();
     await refreshAccount(accountId, named ? named.username : "", described[accountId] && described[accountId].relation);
   }
 

@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-23
 
 ### Added
 - Analyse other accounts: type a username or paste a profile link. Each account keeps its own scans, so the next scan shows its lost and new followers.
@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 - The minimized panel showed the wrong number of non-followers for saved scans.
+- Collapsed sections on the Changes tab could be cut off when one section was open.
 
 ## [1.0.3] - 2026-12-23
 

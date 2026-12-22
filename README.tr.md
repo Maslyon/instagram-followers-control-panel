@@ -24,6 +24,20 @@
 - **7 dil**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
 - **Açık kaynak (MIT)**: derleme adımı ve sıkıştırılmış kod yok, her satırı okuyabilirsiniz
 
+## 2.0 sürümündeki yenilikler
+
+- **Diğer hesapları analiz etme**: kullanıcı adı yazarak veya profil bağlantısı yapıştırarak o hesabı kimlerin geri takip etmediğini, hayranlarını ve değişimlerini görün
+- **Her hesaba ayrı geçmiş**: her hesabın taramaları ayrı saklanır; sonraki tarama yeni ve kaybedilen takipçileri gösterir
+- **Yeni ana ekran**: kendi hesabınız ve taradığınız diğer hesaplar, son sayılarıyla tek yerde
+- **Eksiksiz listeler**: bir sayfadan uzun takip listelerinde artık hesap atlanmaz. Liste tam okunamazsa hiçbir şey kaydedilmez ve panel bunu bildirir
+- **Açık mesajlar**: bulunamayan, gizli veya taranamayacak kadar büyük hesaplar için
+- **Daha güvenli**: takibi bırakma yalnızca kendi hesabınızda kullanılabilir
+- **Dışa aktarma ve tüm verileri silme** artık bütün hesapları kapsar
+
+**1.x sürümünden güncelleme:** dosyaları aynı klasörde değiştirip eklentiyi yenilerseniz kayıtlı taramalarınız korunur. 1.0.3 öncesinde kaydedilen takip listeleri eksik olabilir; bu yüzden ilk karşılaştırma bazı hesapları yanlışlıkla yeni takip edilmiş gösterebilir.
+
+Tam liste: [CHANGELOG](CHANGELOG.md) (İngilizce)
+
 ## Kurulum (adım adım)
 
 Eklenti bir klasörden kurulur (Chrome Web Mağazası hesabı gerekmez). Yaklaşık bir dakika sürer.
@@ -48,7 +62,7 @@ Adres çubuğuna `chrome://extensions` yazıp Enter'a basın. Sağ üstten **Gel
 
 ### 4. Sabitleyin ve Instagram'da paneli açın
 
-instagram.com'u açıp giriş yapın. Yapboz simgesine tıklayın, eklentiyi sabitleyin, ona tıklayıp **Paneli aç** deyin. İlk tarama için **Şimdi tara** düğmesine basın.
+instagram.com'u açıp giriş yapın. Yapboz simgesine tıklayın, eklentiyi sabitleyin, ona tıklayıp **Paneli aç** deyin. İlk tarama için **Taramayı başlat** düğmesine basın.
 
 <p align="center"><img src="docs/images/install-step4.png" alt="Adım 4: Eklentiyi sabitleme ve paneli açma" width="760"></p>
 
@@ -62,9 +76,15 @@ Güncellemek için yeni ZIP'i indirip eski klasörün içeriğini değiştirin v
 
 ### Taramayı başlatın
 
-**Şimdi tara** düğmesine basın. Yalnızca takip ettiğiniz hesaplar, Instagram'ın kendi geri takip bilgisiyle taranır; bu yüzden hızlıdır. Tarama sırasında hesabınızda hiçbir şey değişmez.
+Ana ekranda kendi hesabınız ve taradığınız diğer hesaplar görünür. İlk tarama için **Taramayı başlat**, sonrakiler için karttaki **Tara** düğmesine basın. Takip ve takipçi listeleri okunup karşılaştırılır. Tarama sırasında hesabınızda hiçbir şey değişmez.
 
-<p align="center"><img src="docs/images/panel-welcome.png" alt="Şimdi tara düğmesi ve kayıtlı kayıtlarla panel karşılama ekranı" width="340"></p>
+<p align="center"><img src="docs/images/panel-welcome.png" alt="Kullanıcı adı alanı, kendi hesabınız ve taranan diğer hesaplarla ana ekran" width="340"></p>
+
+### Başka bir hesabı inceleyin
+
+Kullanıcı adını yazıp **Tara** düğmesine basın. Hesap **Diğer hesaplar** altına eklenir ve taramaları ayrı kaydedilir. Yeni ve kaybedilen takipçileri görmek için başka bir gün tekrar tarayın. Herkese açık hesapları ve takip ettiğiniz gizli hesapları tarayabilirsiniz.
+
+<p align="center"><img src="docs/images/panel-account.png" alt="Başka bir hesabın kendi sayıları, grafiği ve değişimleriyle özet ekranı" width="340"></p>
 
 ### Özet
 

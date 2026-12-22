@@ -242,6 +242,7 @@
 #iu-app .iu-lang:hover { background: var(--iu-bg-3); }
 #iu-app .iu-lang--on { border-color: var(--iu-accent); background: var(--iu-accent-soft); box-shadow: inset 0 0 0 1px var(--iu-accent); }
 
+#iu-app .iu-scroll > * { flex-shrink: 0; }
 #iu-app .iu-home { gap: 20px; }
 #iu-app .iu-home-group { display: flex; flex-direction: column; gap: 8px; }
 #iu-app .iu-home-title { display: block; margin: 0; font-size: 13px; font-weight: 700; color: var(--iu-text); }

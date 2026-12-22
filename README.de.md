@@ -24,6 +24,20 @@ Kostenlose Open-Source-Chrome-Erweiterung, die zeigt, **wer dir auf Instagram ni
 - **7 Sprachen**: English, Türkçe, Deutsch, Français, Español, 中文, Русский
 - **Open Source (MIT)**: kein Build-Schritt, kein minimierter Code, jede Zeile lesbar
 
+## Neu in 2.0
+
+- **Andere Konten analysieren**: Benutzernamen eingeben oder Profil-Link einfügen und sehen, wer diesem Konto nicht zurückfolgt, wer seine Fans sind und was sich geändert hat
+- **Eigener Verlauf für jedes Konto**: Jedes Konto behält seine eigenen Scans, sodass der nächste Scan neue und verlorene Follower zeigt
+- **Neuer Startbildschirm**: dein Konto und die anderen gescannten Konten mit ihren letzten Zahlen an einem Ort
+- **Vollständige Listen**: Folge-Listen mit mehr als einer Seite lassen keine Konten mehr aus. Kann eine Liste nicht vollständig gelesen werden, wird nichts gespeichert und das Panel weist darauf hin
+- **Klare Meldungen** für Konten, die nicht existieren, privat oder zu groß zum Scannen sind
+- **Sicherer**: Entfolgen ist nur für dein eigenes Konto verfügbar
+- **Export und Löschen aller Daten** umfassen jetzt alle Konten
+
+**Update von 1.x:** Deine gespeicherten Scans bleiben erhalten, wenn du die Dateien im selben Ordner ersetzt und die Erweiterung neu lädst. Vor 1.0.3 gespeicherte Folge-Listen können unvollständig sein, daher kann der erste Vergleich Konten fälschlich als neu gefolgt anzeigen.
+
+Vollständige Liste: [CHANGELOG](CHANGELOG.md) (Englisch)
+
 ## Installation (Schritt für Schritt)
 
 Die Erweiterung wird aus einem Ordner installiert (kein Chrome-Web-Store-Konto nötig). Das dauert etwa eine Minute.
@@ -62,9 +76,15 @@ Zum Aktualisieren lade das neue ZIP herunter, ersetze den Inhalt des alten Ordne
 
 ### Scan starten
 
-Drücke **Jetzt scannen**. Es werden nur die Konten gescannt, denen du folgst, anhand von Instagrams eigenem Follow-back-Status, deshalb geht es schnell. Während des Scans ändert sich an deinem Konto nichts.
+Der Startbildschirm zeigt dein eigenes Konto und die anderen gescannten Konten. Drücke für den ersten Scan **Jetzt scannen**, später **Scannen** auf einer Karte. Folge- und Follower-Liste werden gelesen und verglichen. Während des Scans ändert sich an deinem Konto nichts.
 
-<p align="center"><img src="docs/images/panel-welcome.png" alt="Panel-Startbildschirm mit Schaltfläche Jetzt scannen und gespeicherten Ständen" width="340"></p>
+<p align="center"><img src="docs/images/panel-welcome.png" alt="Startbildschirm mit Feld für den Benutzernamen, eigenem Konto und anderen gescannten Konten" width="340"></p>
+
+### Ein anderes Konto ansehen
+
+Gib einen Benutzernamen ein und drücke **Scannen**. Das Konto erscheint unter **Andere Konten**, seine Scans werden getrennt gespeichert. Scanne es an einem anderen Tag erneut, um neue und verlorene Follower zu sehen. Du kannst öffentliche Konten und private Konten, denen du folgst, scannen.
+
+<p align="center"><img src="docs/images/panel-account.png" alt="Übersicht eines anderen Kontos mit eigenen Zahlen, Diagramm und Änderungen" width="340"></p>
 
 ### Übersicht
 
