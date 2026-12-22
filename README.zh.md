@@ -10,6 +10,8 @@
 
 免费、开源的 Chrome 扩展，可查看 **Instagram 上谁没有回关你**、追踪 **谁取消了关注你**、找到你的粉丝，并安全地取消关注。你的数据只属于你。
 
+<p align="center"><a href="https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip"><b>⬇ 点击此处下载扩展（ZIP）</b></a></p>
+
 <p align="center"><img src="docs/images/panel-overview.png" alt="Instagram Followers Control Panel by Maslyon" width="380"></p>
 
 <sub>截图使用的是虚构的演示账号（`sample_user_001` 等），没有显示任何真实的 Instagram 账号。</sub>
@@ -44,7 +46,7 @@
 
 ### 1. 下载代码
 
-打开仓库页面，点击 **Code**，再点击 **Download ZIP**。把压缩包解压到一个你会长期保留的位置，例如“文档”文件夹。
+[**点击此处下载 ZIP**](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip)。你也可以打开仓库页面，点击 **Code**，再点击 **Download ZIP**。把压缩包解压到一个你会长期保留的位置，例如“文档”文件夹。
 
 <p align="center"><img src="docs/images/install-step1.png" alt="第 1 步：从 GitHub 下载 ZIP" width="760"></p>
 
@@ -70,7 +72,7 @@
 
 ### 更新与卸载
 
-更新时，下载新的 ZIP，替换旧文件夹中的内容，然后在 `chrome://extensions` 的扩展卡片上点击刷新按钮。卸载时，点击该卡片上的**移除**。移除后，已保存的扫描记录也会一并删除。
+更新时，[下载新的 ZIP](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip)，替换旧文件夹中的内容，然后在 `chrome://extensions` 的扩展卡片上点击刷新按钮。卸载时，点击该卡片上的**移除**。移除后，已保存的扫描记录也会一并删除。
 
 ## 功能
 

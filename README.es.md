@@ -10,6 +10,8 @@
 
 Extensión de Chrome gratuita y de código abierto para ver **quién no te sigue de vuelta en Instagram**, saber **quién te dejó de seguir**, encontrar a tus fans y dejar de seguir de forma segura. Tus datos se quedan contigo.
 
+<p align="center"><a href="https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip"><b>⬇ Haz clic aquí para descargar la extensión (ZIP)</b></a></p>
+
 <p align="center"><img src="docs/images/panel-overview.png" alt="Instagram Followers Control Panel by Maslyon" width="380"></p>
 
 <sub>Las capturas usan cuentas de demostración ficticias (`sample_user_001`, ...). No se muestra ninguna cuenta real de Instagram.</sub>
@@ -44,7 +46,7 @@ La extensión se instala desde una carpeta (no hace falta cuenta de Chrome Web S
 
 ### 1. Descarga el código
 
-Abre la página del repositorio, pulsa **Code** y luego **Download ZIP**. Descomprímelo en un lugar donde lo vayas a conservar, por ejemplo la carpeta Documentos.
+[**Haz clic aquí para descargar el ZIP**](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip). También puedes abrir la página del repositorio, pulsar **Code** y luego **Download ZIP**. Descomprímelo en un lugar donde lo vayas a conservar, por ejemplo la carpeta Documentos.
 
 <p align="center"><img src="docs/images/install-step1.png" alt="Paso 1: descargar el ZIP desde GitHub" width="760"></p>
 
@@ -70,7 +72,7 @@ No borres ni muevas la carpeta tras la instalación: Chrome ejecuta la extensió
 
 ### Actualizar y desinstalar
 
-Para actualizar, descarga el nuevo ZIP, sustituye el contenido de la carpeta antigua y pulsa el botón de recargar en la tarjeta de la extensión en `chrome://extensions`. Para desinstalar, pulsa **Quitar** en esa tarjeta. También se borran los registros guardados.
+Para actualizar, [descarga el nuevo ZIP](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip), sustituye el contenido de la carpeta antigua y pulsa el botón de recargar en la tarjeta de la extensión en `chrome://extensions`. Para desinstalar, pulsa **Quitar** en esa tarjeta. También se borran los registros guardados.
 
 ## Funciones
 

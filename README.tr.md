@@ -10,6 +10,8 @@
 
 **Instagram'da sizi geri takip etmeyenleri** görmenizi, **sizi kimin takipten çıkardığını** izlemenizi, hayranlarınızı bulmanızı ve güvenle takibi bırakmanızı sağlayan ücretsiz, açık kaynaklı Chrome eklentisi. Verileriniz kimseyle paylaşılmaz.
 
+<p align="center"><a href="https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip"><b>⬇ Eklentiyi indirmek için buraya tıklayın (ZIP)</b></a></p>
+
 <p align="center"><img src="docs/images/panel-overview.png" alt="Instagram Followers Control Panel by Maslyon" width="380"></p>
 
 <sub>Ekran görüntülerinde kurgusal demo hesaplar (`sample_user_001`, ...) kullanılmıştır. Gerçek bir Instagram hesabı gösterilmez.</sub>
@@ -44,7 +46,7 @@ Eklenti bir klasörden kurulur (Chrome Web Mağazası hesabı gerekmez). Yaklaş
 
 ### 1. Kodu indirin
 
-Depo sayfasında **Code**, ardından **Download ZIP** düğmesine basın. ZIP'i kalıcı tutacağınız bir yere (örneğin Belgeler klasörü) çıkarın.
+[**ZIP'i indirmek için buraya tıklayın**](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip). İsterseniz depo sayfasında **Code**, ardından **Download ZIP** düğmesine de basabilirsiniz. ZIP'i kalıcı tutacağınız bir yere (örneğin Belgeler klasörü) çıkarın.
 
 <p align="center"><img src="docs/images/install-step1.png" alt="Adım 1: GitHub'dan ZIP dosyasını indirme" width="760"></p>
 
@@ -70,7 +72,7 @@ Kurulumdan sonra klasörü silmeyin veya taşımayın; Chrome eklentiyi oradan �
 
 ### Güncelleme ve kaldırma
 
-Güncellemek için yeni ZIP'i indirip eski klasörün içeriğini değiştirin ve `chrome://extensions` sayfasında eklenti kartındaki yenile düğmesine basın. Kaldırmak için o karttaki **Kaldır** düğmesine basın. Kaldırınca kayıtlı tarama kayıtları da silinir.
+Güncellemek için [yeni ZIP'i indirip](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip) eski klasörün içeriğini değiştirin ve `chrome://extensions` sayfasında eklenti kartındaki yenile düğmesine basın. Kaldırmak için o karttaki **Kaldır** düğmesine basın. Kaldırınca kayıtlı tarama kayıtları da silinir.
 
 ## Özellikler
 

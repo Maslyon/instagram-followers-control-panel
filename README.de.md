@@ -10,6 +10,8 @@
 
 Kostenlose Open-Source-Chrome-Erweiterung, die zeigt, **wer dir auf Instagram nicht zurückfolgt**, **wer dir entfolgt ist**, wer deine Fans sind, und mit der du sicher entfolgen kannst. Deine Daten bleiben bei dir.
 
+<p align="center"><a href="https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip"><b>⬇ Hier klicken, um die Erweiterung herunterzuladen (ZIP)</b></a></p>
+
 <p align="center"><img src="docs/images/panel-overview.png" alt="Instagram Followers Control Panel by Maslyon" width="380"></p>
 
 <sub>Die Screenshots verwenden erfundene Demo-Konten (`sample_user_001`, ...). Es wird kein echtes Instagram-Konto gezeigt.</sub>
@@ -44,7 +46,7 @@ Die Erweiterung wird aus einem Ordner installiert (kein Chrome-Web-Store-Konto n
 
 ### 1. Code herunterladen
 
-Öffne die Repository-Seite, klicke auf **Code** und dann auf **Download ZIP**. Entpacke die Datei an einen Ort, den du behältst, zum Beispiel in Dokumente.
+[**Hier klicken, um das ZIP herunterzuladen**](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip). Du kannst auch die Repository-Seite öffnen, auf **Code** und dann auf **Download ZIP** klicken. Entpacke die Datei an einen Ort, den du behältst, zum Beispiel in Dokumente.
 
 <p align="center"><img src="docs/images/install-step1.png" alt="Schritt 1: ZIP von GitHub herunterladen" width="760"></p>
 
@@ -70,7 +72,7 @@ Lösche oder verschiebe den Ordner nach der Installation nicht: Chrome führt di
 
 ### Aktualisieren und deinstallieren
 
-Zum Aktualisieren lade das neue ZIP herunter, ersetze den Inhalt des alten Ordners und klicke auf der Erweiterungskarte in `chrome://extensions` auf Neu laden. Zum Deinstallieren klicke auf dieser Karte auf **Entfernen**. Dabei werden auch die gespeicherten Scan-Einträge gelöscht.
+Zum Aktualisieren [lade das neue ZIP herunter](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip), ersetze den Inhalt des alten Ordners und klicke auf der Erweiterungskarte in `chrome://extensions` auf Neu laden. Zum Deinstallieren klicke auf dieser Karte auf **Entfernen**. Dabei werden auch die gespeicherten Scan-Einträge gelöscht.
 
 ## Funktionen
 

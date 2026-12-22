@@ -10,6 +10,8 @@
 
 Extension Chrome gratuite et open source pour voir **qui ne vous suit pas en retour sur Instagram**, suivre **qui s'est désabonné**, trouver vos fans et vous désabonner en toute sécurité. Vos données restent chez vous.
 
+<p align="center"><a href="https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip"><b>⬇ Cliquez ici pour télécharger l'extension (ZIP)</b></a></p>
+
 <p align="center"><img src="docs/images/panel-overview.png" alt="Instagram Followers Control Panel by Maslyon" width="380"></p>
 
 <sub>Les captures d'écran utilisent des comptes de démonstration fictifs (`sample_user_001`, ...). Aucun vrai compte Instagram n'est affiché.</sub>
@@ -44,7 +46,7 @@ L'extension s'installe depuis un dossier (aucun compte Chrome Web Store requis).
 
 ### 1. Télécharger le code
 
-Ouvrez la page du dépôt, cliquez sur **Code** puis sur **Download ZIP**. Décompressez l'archive dans un endroit que vous garderez, par exemple le dossier Documents.
+[**Cliquez ici pour télécharger le ZIP**](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip). Vous pouvez aussi ouvrir la page du dépôt, cliquer sur **Code** puis sur **Download ZIP**. Décompressez l'archive dans un endroit que vous garderez, par exemple le dossier Documents.
 
 <p align="center"><img src="docs/images/install-step1.png" alt="Étape 1 : télécharger le ZIP depuis GitHub" width="760"></p>
 
@@ -70,7 +72,7 @@ Ne supprimez pas et ne déplacez pas le dossier après l'installation : Chrome e
 
 ### Mise à jour et désinstallation
 
-Pour mettre à jour, téléchargez le nouveau ZIP, remplacez le contenu de l'ancien dossier et cliquez sur le bouton d'actualisation de la carte de l'extension dans `chrome://extensions`. Pour désinstaller, cliquez sur **Supprimer** sur cette carte. Les relevés enregistrés sont alors aussi supprimés.
+Pour mettre à jour, [téléchargez le nouveau ZIP](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip), remplacez le contenu de l'ancien dossier et cliquez sur le bouton d'actualisation de la carte de l'extension dans `chrome://extensions`. Pour désinstaller, cliquez sur **Supprimer** sur cette carte. Les relevés enregistrés sont alors aussi supprimés.
 
 ## Fonctionnalités
 

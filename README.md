@@ -10,6 +10,8 @@
 
 Free, open source Chrome extension to see **who doesn't follow you back on Instagram**, track **who unfollowed you**, find your fans and unfollow safely, all without sharing your data with anyone.
 
+<p align="center"><a href="https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip"><b>⬇ Click here to download the extension (ZIP)</b></a></p>
+
 <p align="center"><img src="docs/images/panel-overview.png" alt="Instagram Followers Control Panel by Maslyon" width="380"></p>
 
 <sub>Screenshots use fictional demo accounts (`sample_user_001`, ...). No real Instagram account is shown.</sub>
@@ -44,7 +46,7 @@ The extension is installed from a folder (no Chrome Web Store account needed). I
 
 ### 1. Download the code
 
-Open the repository page, click **Code**, then **Download ZIP**. Unzip it to a place you will keep, for example your Documents folder.
+[**Click here to download the ZIP**](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip). You can also open the repository page, click **Code**, then **Download ZIP**. Unzip it to a place you will keep, for example your Documents folder.
 
 <p align="center"><img src="docs/images/install-step1.png" alt="Step 1: download the ZIP from GitHub" width="760"></p>
 
@@ -70,7 +72,7 @@ Do not delete or move the folder after installing: Chrome runs the extension fro
 
 ### Updating and uninstalling
 
-To update, download the new ZIP, replace the old folder's contents and press the reload button on the extension card in `chrome://extensions`. To uninstall, press **Remove** on that card. Removing it also deletes the saved scan records.
+To update, [download the new ZIP](https://github.com/Maslyon/instagram-followers-control-panel/archive/refs/heads/main.zip), replace the old folder's contents and press the reload button on the extension card in `chrome://extensions`. To uninstall, press **Remove** on that card. Removing it also deletes the saved scan records.
 
 ## Features
 
