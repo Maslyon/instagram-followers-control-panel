@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-23
+
+### Fixed
+- Following lists larger than one page came back incomplete. Instagram reorders the list between page requests, so some accounts are returned twice and others not at all. On a profile following 276 accounts, one pass returned 276 rows but only 251 different accounts. The scan now asks for 200 accounts per page instead of 50 and repeats the pass, merging the results, until it holds as many different accounts as Instagram returned rows.
+- An incomplete list is now detected from the list itself. The check added in 1.0.1 relied on a profile endpoint that can answer `429`, which silently switched the check off.
+
+### Changed
+- If the list is still incomplete after 20 passes, even by one account, nothing is saved and the panel shows both numbers.
+
+### Correction
+- The 1.0.1 notes below blame a pagination cursor that skips ahead of the rows returned. Measurements on real accounts showed that this was not the cause, and that workaround has been removed.
+
 ## [1.0.2] - 2026-12-19
 
 ### Fixed

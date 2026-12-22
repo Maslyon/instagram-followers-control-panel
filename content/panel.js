@@ -18,12 +18,10 @@
   const PANEL_MIN_H = 320;
   const PANEL_MARGIN = 18;
   const MAX_RETRIES = 3;
-  const PAGE_SIZE = 50;
+  const PAGE_SIZE = 200;
+  const SAFE_PAGE_SIZE = 50;
   const MAX_PAGES = 1200;
-  const MAX_SWEEPS = 3;
-  const MIN_BUDGET = 12;
-  const RESUME_LIMIT = 40;
-  const DRY_LIMIT = 12;
+  const MAX_PASSES = 20;
 
   const I18N = {
     en: {
@@ -416,7 +414,6 @@
     resultTab: "overview",
     snapshotInfo: {},
     scanTruncated: false,
-    expectedCounts: { following: 0, followers: 0 },
     listGap: null
   };
 
@@ -1578,7 +1575,6 @@
     state.resultTab = "overview";
     state.snapshotInfo = {};
     state.scanTruncated = false;
-    state.expectedCounts = { following: 0, followers: 0 };
     state.listGap = null;
     state.progress = { current: 0, total: 0, label: "loadingFollowing", note: "" };
     renderBody();
@@ -1698,13 +1694,11 @@
   }
 
   async function fetchGraph(viewerId, onPage) {
-    const counts = await fetchProfileCounts(viewerId);
-    state.expectedCounts = counts;
     state.listGap = null;
     let following = [];
     let fetchError = null;
     try {
-      following = await fetchFriendshipList(viewerId, "following", (list) => onPage(list, counts.following), counts.following);
+      following = await fetchFriendshipList(viewerId, "following", onPage);
     } catch (error) {
       fetchError = error;
     }
@@ -1714,23 +1708,17 @@
     }
     if (!following.length) throw fetchError || new Error(t("emptyFollowing"));
     if (state.scanCancelled) return { following, followers: null };
-    if (isShort(following.length, counts.following)) {
-      state.listGap = { kind: "following", got: following.length, expected: counts.following };
-    }
 
-    state.progress = { current: 0, total: counts.followers, label: "loadingFollowers", note: "" };
+    state.progress = { current: 0, total: 0, label: "loadingFollowers", note: "" };
     updateProgressDOM();
     let followers = [];
     try {
-      followers = await fetchFriendshipList(viewerId, "followers", (list) => {
-        state.progress = { current: list.length, total: counts.followers, label: "loadingFollowers", note: "" };
+      followers = await fetchFriendshipList(viewerId, "followers", (list, total) => {
+        state.progress = { current: list.length, total: total || 0, label: "loadingFollowers", note: "" };
         updateProgressDOM();
-      }, counts.followers);
+      });
     } catch { followers = []; }
     if (!followers.length) return { following, followers: null };
-    if (!state.listGap && isShort(followers.length, counts.followers)) {
-      state.listGap = { kind: "followers", got: followers.length, expected: counts.followers };
-    }
     const followerIds = new Set(followers.map((u) => u.id));
     return {
       following: following.map((u) => ({ ...u, follows_viewer: followerIds.has(u.id) })),
@@ -1738,118 +1726,57 @@
     };
   }
 
-  async function fetchProfileCounts(viewerId) {
-    const empty = { following: 0, followers: 0 };
-    try {
-      const response = await fetch(`/api/v1/users/${encodeURIComponent(viewerId)}/info/`, {
-        credentials: "include",
-        headers: IG_HEADERS
-      });
-      if (!response.ok) return empty;
-      const json = await response.json();
-      const user = json && json.user ? json.user : null;
-      if (!user) return empty;
-      const following = Number(user.following_count);
-      const followers = Number(user.follower_count);
-      return {
-        following: Number.isFinite(following) && following > 0 ? Math.floor(following) : 0,
-        followers: Number.isFinite(followers) && followers > 0 ? Math.floor(followers) : 0
-      };
-    } catch {
-      return empty;
-    }
-  }
-
-  function isShort(got, expected) {
-    if (!expected || expected <= 0) return false;
-    return got < expected - Math.max(2, Math.ceil(expected * 0.02));
-  }
-
-  async function fetchFriendshipList(viewerId, kind, onPage, expected) {
-    const seen = new Set();
-    const results = [];
-    const target = Number.isFinite(expected) && expected > 0 ? expected : 0;
-    const budget = Math.max(MIN_BUDGET, Math.ceil((target || PAGE_SIZE) / PAGE_SIZE) * 2);
-    let sweep = 0;
-    let spent = 0;
-    while (true) {
-      const before = results.length;
-      let outcome;
-      try {
-        outcome = await friendshipPass(viewerId, kind, seen, results, onPage, target);
-      } catch (error) {
-        if (!results.length) throw error;
-        state.scanTruncated = true;
-        break;
-      }
-      if (state.scanCancelled) break;
-      if (outcome.truncated) { state.scanTruncated = true; break; }
-      spent += outcome.pages;
-      if (!isShort(results.length, target)) break;
-      if (results.length === before) break;
-      if (spent >= budget) break;
-      sweep += 1;
-      if (sweep >= MAX_SWEEPS) break;
+  async function fetchFriendshipList(viewerId, kind, onPage) {
+    const found = new Map();
+    let total = 0;
+    let pass = 0;
+    while (pass < MAX_PASSES) {
+      const outcome = await friendshipPass(viewerId, kind, found, (list) => onPage(list, total));
+      pass += 1;
+      if (state.scanCancelled) return [...found.values()];
+      if (outcome.truncated) { state.scanTruncated = true; return [...found.values()]; }
+      total = Math.max(total, outcome.rows);
+      const needsSecondLook = kind === "following" && outcome.pages > 1 && pass < 2;
+      if (found.size >= total && !needsSecondLook) return [...found.values()];
       await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
     }
-    return results;
+    if (!state.listGap) state.listGap = { kind, got: found.size, expected: total };
+    return [...found.values()];
   }
 
-  async function friendshipPass(viewerId, kind, seen, results, onPage, target) {
+  async function friendshipPass(viewerId, kind, found, onPage) {
     const asked = new Set();
-    let maxId = "";
-    let page = 0;
-    let resumes = 0;
-    let dry = 0;
+    let size = PAGE_SIZE;
+    let cursor = "";
+    let pages = 0;
+    let rows = 0;
     while (true) {
       await waitWhile(() => state.scanPaused && !state.scanCancelled);
-      if (state.scanCancelled) return { truncated: false, pages: page };
-      const key = maxId || "0";
-      if (asked.has(key)) return { truncated: false, pages: page };
-      asked.add(key);
-      const params = new URLSearchParams({ count: String(PAGE_SIZE) });
-      if (maxId) params.set("max_id", maxId);
+      if (state.scanCancelled) return { rows, pages, truncated: false };
+      const params = new URLSearchParams({ count: String(size) });
+      if (cursor) params.set("max_id", cursor);
       let json;
       try {
         json = await igFetch(`/api/v1/friendships/${viewerId}/${kind}/?${params.toString()}`);
       } catch (error) {
-        if (results.length) return { truncated: true, pages: page };
+        if (error?.status === 400 && size > SAFE_PAGE_SIZE) { size = SAFE_PAGE_SIZE; continue; }
+        if (found.size) return { rows, pages, truncated: true };
         throw error;
       }
       const users = Array.isArray(json?.users)
         ? json.users.map(normalizeUser).filter((u) => u.id && u.username)
         : [];
-      let added = 0;
-      for (const user of users) {
-        if (seen.has(user.id)) continue;
-        seen.add(user.id);
-        results.push(user);
-        added += 1;
-      }
-      onPage(results);
-      const base = maxId && /^\d+$/.test(maxId) ? Number(maxId) : 0;
-      const offsetKnown = !maxId || /^\d+$/.test(maxId);
-      const have = base + users.length;
-      const raw = json ? json.next_max_id : null;
-      let next = raw === 0 || raw ? String(raw) : "";
-      if (offsetKnown && next && /^\d+$/.test(next) && Number(next) > have) next = String(have);
-      if (offsetKnown && !next && users.length && target > 0 && results.length < target && resumes < RESUME_LIMIT) {
-        resumes += 1;
-        next = String(have);
-      }
-      if (!next || !users.length) return { truncated: false, pages: page };
-      if (maxId && offsetKnown && /^\d+$/.test(next) && Number(next) <= base) return { truncated: false, pages: page };
-      if (added === 0) {
-        dry += 1;
-        if (dry > DRY_LIMIT) return { truncated: false, pages: page };
-      } else {
-        dry = 0;
-      }
-      page += 1;
-      if (page >= MAX_PAGES) return { truncated: true, pages: page };
-      maxId = next;
+      pages += 1;
+      rows += users.length;
+      users.forEach((user) => { if (!found.has(user.id)) found.set(user.id, user); });
+      onPage([...found.values()]);
+      asked.add(cursor);
+      const raw = json?.next_max_id;
+      cursor = raw === undefined || raw === null ? "" : String(raw);
+      if (!cursor) return { rows, pages, truncated: json?.has_more === true };
+      if (asked.has(cursor) || pages >= MAX_PAGES) return { rows, pages, truncated: true };
       await sleep(randomBetween(state.timings.scanDelayMin, state.timings.scanDelayMax));
-      if (state.timings.scanPauseEveryPages > 0 && page % state.timings.scanPauseEveryPages === 0) {
+      if (state.timings.scanPauseEveryPages > 0 && pages % state.timings.scanPauseEveryPages === 0) {
         await sleepWithCountdown(state.timings.scanPauseMs, "cooldownIn");
       }
     }
@@ -1904,7 +1831,9 @@
         attempt += 1;
         continue;
       }
-      throw new Error(t("requestFailed", { status: response.status }));
+      const failure = new Error(t("requestFailed", { status: response.status }));
+      failure.status = response.status;
+      throw failure;
     }
   }
 
